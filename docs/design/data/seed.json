@@ -1,0 +1,98 @@
+{
+  "_napomena": "Primjer podataka iz dizajna. Kategorije i bedževi su konačni; ekipa i pitanja su izmišljeni za prikaz. Izvore (url) pitanja agent upisuje nakon provjere.",
+  "categories": [
+    { "key": "geografija", "label": "Geografija", "color": "#33D1C0" },
+    { "key": "povijest", "label": "Povijest", "color": "#D4A373" },
+    { "key": "sport", "label": "Sport", "color": "#9BE15D" },
+    { "key": "filmTv", "label": "Film i TV", "color": "#FF6FAE" },
+    { "key": "glazba", "label": "Glazba", "color": "#B18CFF" },
+    { "key": "znanost", "label": "Znanost", "color": "#55B8FF" },
+    { "key": "knjizevnost", "label": "Književnost", "color": "#FF8466" },
+    { "key": "umjetnost", "label": "Umjetnost", "color": "#E879F9" },
+    { "key": "hranaPice", "label": "Hrana i piće", "color": "#E9C46A" },
+    { "key": "opceZnanje", "label": "Opće znanje", "color": "#A9B8E6" }
+  ],
+  "badges": [
+    { "id": "prvi-koraci", "title": "Prvi koraci", "icon": "zastavica", "rule": "Prva odigrana runda" },
+    { "id": "stotka", "title": "Stotka", "icon": "100", "rule": "100 dana s barem jednom rundom", "target": 100 },
+    { "id": "niz-7", "title": "Niz od 7", "icon": "plamen", "rule": "Niz dana od 7", "target": 7 },
+    { "id": "savrsen-izazov", "title": "Savršen izazov", "icon": "zvijezda", "rule": "20/20 u tjednom izazovu", "target": 20 },
+    { "id": "pobjednik-tjedna", "title": "Pobjednik tjedna", "icon": "kruna", "rule": "1. mjesto u tjednom izazovu" },
+    { "id": "specijalist", "title": "Specijalist", "icon": "meta", "rule": "85 % točnih u jednoj kategoriji uz barem 50 odgovora", "target": 85 },
+    { "id": "lovac-na-greske", "title": "Lovac na greške", "icon": "povecalo", "rule": "50 pitanja izbačeno iz Mojih grešaka", "target": 50 },
+    { "id": "brzi-prsti", "title": "Brzi prsti", "icon": "munja", "rule": "10 točnih odgovora brže od 5 sekundi", "target": 10 }
+  ],
+  "exampleTeam": {
+    "name": "Fenjeraši",
+    "inviteCode": "NE7Q2K",
+    "members": [
+      { "nickname": "Profa", "color": "#4F8BFF", "focus": ["povijest", "znanost"] },
+      { "nickname": "Šimba", "color": "#FF7A59", "focus": ["sport", "opceZnanje"] },
+      { "nickname": "Mačka", "color": "#A77BFF", "focus": ["filmTv", "glazba"] },
+      { "nickname": "Đura", "color": "#2EC4B6", "focus": ["hranaPice", "umjetnost"] },
+      { "nickname": "Ćiro", "color": "#F7C548", "focus": ["geografija", "knjizevnost", "znanost"] }
+    ]
+  },
+  "questions": [
+    {
+      "id": "q-geo-001",
+      "category": "geografija",
+      "text": "Koji je glavni grad Australije?",
+      "answer": "Canberra",
+      "accepted": ["Canberra"],
+      "options": ["Sydney", "Melbourne", "Canberra", "Perth"],
+      "correctIndex": 2,
+      "explanation": "Canberra je izabrana 1908. kao kompromis između suparničkih Sydneyja i Melbournea. Grad je službeno utemeljen 1913.",
+      "source": { "name": "Hrvatska enciklopedija", "url": "" },
+      "origin": "fotografija"
+    },
+    {
+      "id": "q-knj-001",
+      "category": "knjizevnost",
+      "text": "Tko je napisao roman Na Drini ćuprija?",
+      "answer": "Ivo Andrić",
+      "accepted": ["Ivo Andrić", "Andrić"],
+      "options": ["Miroslav Krleža", "Ivo Andrić", "Meša Selimović", "Ivan Goran Kovačić"],
+      "correctIndex": 1,
+      "explanation": "Roman je objavljen 1945. Andrić je 1961. dobio Nobelovu nagradu za književnost.",
+      "source": { "name": "Hrvatska enciklopedija", "url": "" },
+      "origin": "fotografija"
+    },
+    {
+      "id": "q-pov-001",
+      "category": "povijest",
+      "text": "Koje je godine pao Berlinski zid?",
+      "answer": "1989.",
+      "accepted": ["1989", "1989."],
+      "options": ["1987.", "1989.", "1990.", "1991."],
+      "correctIndex": 1,
+      "explanation": "9. studenoga, kad je Istočna Njemačka otvorila granične prijelaze prema Zapadnom Berlinu.",
+      "source": { "name": "Hrvatska enciklopedija", "url": "" },
+      "origin": "fotografija"
+    },
+    {
+      "id": "q-zna-001",
+      "category": "znanost",
+      "text": "Koji je kemijski simbol za zlato?",
+      "answer": "Au",
+      "accepted": ["Au"],
+      "options": ["Ag", "Au", "Zn", "Pb"],
+      "correctIndex": 1,
+      "explanation": "Od latinskog aurum. Ag je srebro, od argentum.",
+      "source": { "name": "Hrvatska enciklopedija", "url": "" },
+      "origin": "generirano"
+    },
+    {
+      "id": "q-glz-001",
+      "category": "glazba",
+      "text": "Tko je skladao operu Nikola Šubić Zrinjski?",
+      "answer": "Ivan Zajc",
+      "accepted": ["Ivan Zajc", "Zajc"],
+      "options": ["Vatroslav Lisinski", "Ivan Zajc", "Jakov Gotovac", "Blagoje Bersa"],
+      "correctIndex": 1,
+      "explanation": "Praizvedena je 1876. u Zagrebu.",
+      "source": { "name": "Hrvatska enciklopedija", "url": "" },
+      "origin": "generirano"
+    }
+  ]
+}
