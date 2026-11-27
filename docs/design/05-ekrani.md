@@ -66,6 +66,7 @@ S `TabBar active="igraj"`.
 | Upiši odgovor | „Bez pomoći, kao u srijedu.” | strelica | `/igraj/upisi` |
 | Točno ili netočno | „Jedan ponuđeni odgovor. Je li točan?” | strelica | `/igraj/tocno` |
 | Brza runda | „60 sekundi. Niz točnih množi bodove.” | strelica | `/igraj/brza` |
+| Poveži parove | „Četiri pojma, četiri odgovora. Spoji ih.” | strelica | `/igraj/parovi` |
 | Kartice | „Okreni, sjeti se, budi iskren.” | strelica | `/igraj/kartice` |
 | Moje greške | „Samo ono što si promašio.” | broj grešaka (crvena pilula) | `/igraj/greske` |
 | Tjedni izazov | „20 pitanja, isti za cijelu ekipu.” | „Novo” (puna zlatna pilula) | `/izazov` |
@@ -124,6 +125,18 @@ Množitelj bodova ×0,5. U rezultatu runde greška glasi npr. „Tvoj odgovor: �
 2. **Igra:** gornja traka: ✕, „Točno: 4”, preostalo vrijeme „0:42” (crveno od 10 s), traka koja se prazni (električno plava), desno pločica s množiteljem sljedećeg točnog odgovora („×1,5”). Ovo je jedini način s odbrojavanjem; vrijeme mjeri poslužitelj.
 3. Pitanje i četiri `AnswerOption` kao u ponuđenim odgovorima (tipke 1–4). Nakon odgovora kratko otkrivanje (450 ms, ispod „+180”, „Točno” ili „Točno je: …”), zatim odmah sljedeće pitanje. Bez `ExplanationCard`.
 4. **Kraj:** rezultat runde s naslovom „Vrijeme je isteklo”; greške s objašnjenjima i izvorima kao i inače. Bedževi zarađeni tijekom runde prikazuju se tek na kraju.
+
+## 8c. Poveži parove · `/igraj/parovi`
+
+Runda ima 5 ploča po 4 para; na ploči su pitanja iz iste kategorije i nikad dva ista odgovora.
+1. `RoundTopBar` s oznakom „Ploča 2 od 5” i `ElapsedTime` (bonus za brzinu ide po ploči, do 60 s). Bez niza.
+2. `CategoryChip` + naslov „Spoji pojmove s odgovorima”.
+3. „Pojmovi”: četiri retka (broj 1–4, kratki opis `shortPrompt`, ispod spojeni odgovor „→ Uran”, „Odaberi odgovor” na odabranom retku ili „—”). Odabrani redak ima zlatni rub.
+4. „Odgovori”: četiri gumba (A–D, izmiješani). Spojeni odgovor je prigušen i desno pokazuje „→ 2”. Na desktopu su pojmovi i odgovori u dva stupca.
+5. Dodir na odgovor spaja ga s odabranim pojmom i odabire sljedeći prazni. Ponovni dodir na spojeni pojam ga odspaja. Tipke: 1–4 pojam, A–D odgovor, Enter provjera. Ispod: „Odaberi pojam, pa odgovor. Dodirni spojeni pojam još jednom da ga odspojiš.”
+6. `Button primary` „Provjeri” (aktivan tek kad su spojena sva četiri; dok čeka „Provjeravam…”).
+7. **Otkrivanje:** redovi zeleni („✓ Uran”) ili crveni („✕ Saturn · točno: Uran”), `PointsPopup` za zbroj ploče, zatim kartica s objašnjenjem i izvorom za svaki par i „Sljedeća ploča” (na zadnjoj „Pogledaj rezultat”).
+Svaki par se boduje i pamti kao zasebno pitanje (×0,75), pogrešni idu u Moje greške.
 
 ## 9. Rezultat runde · `/runda/[id]/rezultat`
 

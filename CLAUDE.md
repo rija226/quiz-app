@@ -227,7 +227,7 @@ Badges are awarded on the server and shown with a short celebration animation.
 **Later**
 5. Točno ili netočno: question + one proposed answer (correct or a distractor)
 6. Brza runda: as many as possible in 60 seconds, combo multiplier (time and combo kept on the server; tiers in `BRZA` in `game-rules.ts`)
-7. Poveži parove: 4 shortPrompts and 4 answers from the same category
+7. Poveži parove: 4 shortPrompts and 4 answers from the same category (x0.75; each pair is scored and recorded as its own question)
 8. Poredaj po godini: 4 to 5 `year` items with shortPrompt, drag into order
 9. Procjena broja: slider for `number`/`year`, points by closeness
 10. Tragovi: clues revealed one by one, fewer clues used means more points

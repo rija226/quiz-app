@@ -4,14 +4,19 @@ export const TIME_ZONE = 'Europe/Zagreb';
 /** The quiz is on Wednesdays at 19:00; the week closes one hour earlier. */
 export const QUIZ = { weekday: 3, hour: 19, closeHoursBefore: 1 } as const;
 
+/** `bonusSec`: the speed bonus fades to 0 at this many seconds (for Poveži parove: per board of 4 pairs). */
 export const MODES = {
-  ponudeni: { multiplier: 1, typed: false, ranked: true, roundSize: 20 },
-  upisi: { multiplier: 1.5, typed: true, ranked: true, roundSize: 20 },
-  greske: { multiplier: 1, typed: false, ranked: true, roundSize: 20 },
-  kartice: { multiplier: 0, typed: false, ranked: false, roundSize: 15 },
-  tocno: { multiplier: 0.5, typed: false, ranked: true, roundSize: 20 },
-  brza: { multiplier: 1, typed: false, ranked: true, roundSize: 40 },
+  ponudeni: { multiplier: 1, typed: false, ranked: true, roundSize: 20, bonusSec: 30 },
+  upisi: { multiplier: 1.5, typed: true, ranked: true, roundSize: 20, bonusSec: 45 },
+  greske: { multiplier: 1, typed: false, ranked: true, roundSize: 20, bonusSec: 30 },
+  kartice: { multiplier: 0, typed: false, ranked: false, roundSize: 15, bonusSec: 30 },
+  tocno: { multiplier: 0.5, typed: false, ranked: true, roundSize: 20, bonusSec: 30 },
+  brza: { multiplier: 1, typed: false, ranked: true, roundSize: 40, bonusSec: 30 },
+  parovi: { multiplier: 0.75, typed: false, ranked: true, roundSize: 20, bonusSec: 60 },
 } as const;
+
+/** Poveži parove: boards of 4 short prompts and 4 answers from one category. */
+export const PAROVI = { boardSize: 4, boards: 5 } as const;
 export type Mode = keyof typeof MODES;
 export const isMode = (m: string): m is Mode => m in MODES;
 
@@ -30,10 +35,10 @@ export const MISTAKE_CLEAR_STREAK = 2;
 
 const DAY = 86_400_000;
 
-/** Points for one answer: 100 x difficulty, plus up to 50 % speed bonus fading to 0 at 30 s (45 s typed), times the mode multiplier. */
+/** Points for one answer: 100 x difficulty, plus up to 50 % speed bonus fading to 0 at `bonusSec` (30 s, 45 s typed), times the mode multiplier. */
 export function scoreAnswer(difficulty: number, elapsedMs: number, mode: Mode) {
   const base = 100 * difficulty;
-  const limitMs = (MODES[mode].typed ? 45 : 30) * 1000;
+  const limitMs = MODES[mode].bonusSec * 1000;
   const bonus = Math.round(base * 0.5 * Math.max(0, 1 - elapsedMs / limitMs));
   const multiplier = MODES[mode].multiplier;
   return { base, bonus, multiplier, points: Math.round((base + bonus) * multiplier) };

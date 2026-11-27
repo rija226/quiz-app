@@ -14,6 +14,7 @@ const TONES = {
   gold: theme.colors.gold.base,
   green: theme.colors.state.correct,
   electric: theme.colors.blue.bright,
+  violet: theme.categories.glazba.color,
 };
 
 export const ModeList = styled.nav`

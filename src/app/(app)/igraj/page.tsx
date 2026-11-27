@@ -18,6 +18,7 @@ export default async function PlayPage() {
         <ModeCard href="/igraj/upisi" icon="pen" tone="coral" title="Upiši odgovor" text="Bez pomoći, kao u srijedu." />
         <ModeCard href="/igraj/tocno" icon="check" tone="green" title="Točno ili netočno" text="Jedan ponuđeni odgovor. Je li točan?" />
         <ModeCard href="/igraj/brza" icon="bolt" tone="electric" title="Brza runda" text="60 sekundi. Niz točnih množi bodove." />
+        <ModeCard href="/igraj/parovi" icon="link" tone="violet" title="Poveži parove" text="Četiri pojma, četiri odgovora. Spoji ih." />
         <ModeCard href="/igraj/kartice" icon="cards" tone="bronze" title="Kartice" text="Okreni, sjeti se, budi iskren." />
         <ModeCard href="/igraj/greske" icon="cross" tone="red" title="Moje greške" text="Samo ono što si promašio." badge={stats.mistakes ? String(stats.mistakes) : undefined} danger />
         <ModeCard href="/izazov" icon="trophy" tone="gold" title="Tjedni izazov" text="20 pitanja, ista za cijelu ekipu." />

@@ -28,6 +28,17 @@ export async function submitAnswer(token: string, given: string) {
   return game.submitAnswer(profile.id, String(token), String(given ?? ''));
 }
 
+export async function serveBoard(ids: string[]) {
+  const { profile } = await requireMember();
+  return game.serveBoard(profile.id, (Array.isArray(ids) ? ids : []).map(String));
+}
+
+export async function submitBoard(token: string, pairs: Record<string, string>) {
+  const { profile } = await requireMember();
+  const clean = Object.fromEntries(Object.entries(pairs ?? {}).map(([k, v]) => [String(k), String(v)]));
+  return game.submitBoard(profile.id, String(token), clean);
+}
+
 export async function flipCard(token: string) {
   const { profile } = await requireMember();
   return game.flipCard(profile.id, String(token));

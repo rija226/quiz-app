@@ -1,9 +1,9 @@
-// Renders every member page as a throwaway test user (created and deleted). Needs `npx next start -p 3123` running.
-// Run: npm run smoke
+// Renders every member page as a throwaway test user (created and deleted). Needs `npx next start -p 3123` running,
+// or SMOKE_BASE set to a deployed URL. Run: npm run smoke
 import { createServerClient } from '@supabase/ssr';
 import { createAdminClient } from '../src/lib/supabase/server';
 
-const BASE = 'http://localhost:3123';
+const BASE = process.env.SMOKE_BASE ?? 'http://localhost:3123';
 const db = createAdminClient();
 const email = `smoke-${Date.now()}@example.com`;
 const password = 'smoke-password-123';
@@ -20,7 +20,7 @@ try {
   await supabase.auth.signInWithPassword({ email, password });
   const cookie = [...jar].map(([k, v]) => `${k}=${v}`).join('; ');
 
-  for (const path of ['/', '/igraj', '/igraj/ponudeni', '/igraj/upisi', '/igraj/kartice', '/igraj/greske', '/igraj/tocno', '/igraj/brza', '/ljestvica', '/ljestvica?razdoblje=ukupna', '/profil', '/postavke', '/dobrodoslica', '/izazov', '/izazov/igraj', '/tim']) {
+  for (const path of ['/', '/igraj', '/igraj/ponudeni', '/igraj/upisi', '/igraj/kartice', '/igraj/greske', '/igraj/tocno', '/igraj/brza', '/igraj/parovi','/ljestvica', '/ljestvica?razdoblje=ukupna', '/profil', '/postavke', '/dobrodoslica', '/izazov', '/izazov/igraj', '/tim']) {
     const res = await fetch(BASE + path, { headers: { cookie }, redirect: 'manual' });
     const html = await res.text();
     const bad = res.status !== 200 || /Application error|Runtime Error|digest/i.test(html);

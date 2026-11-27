@@ -1,8 +1,8 @@
 // Server-only game logic. Uses the service role; every entry point takes the already authenticated user id.
-import { checkTypedAnswer, type CheckableQuestion } from './answer-check';
+import { checkTypedAnswer, normalizeVariants, type CheckableQuestion } from './answer-check';
 import { checkBadges, type EarnedBadge } from './badges';
 import { lockedForPractice, nextChallengeSlot } from './challenge';
-import { BOX_DAYS, BRZA, comboMultiplier, dayStreak, MODES, nextProgress, scoreAnswer, TRUE_FALSE, weekStart, zagrebDate, type Mode } from './game-rules';
+import { BOX_DAYS, BRZA, comboMultiplier, dayStreak, MODES, nextProgress, PAROVI, scoreAnswer, TRUE_FALSE, weekStart, zagrebDate, type Mode } from './game-rules';
 import { signToken, verifyToken } from './question-token';
 import { createAdminClient } from './supabase/server';
 
@@ -13,6 +13,7 @@ type QuestionData = CheckableQuestion & {
   question: string;
   difficulty: 1 | 2 | 3;
   explanation: string;
+  shortPrompt?: string;
   teamGotWrong?: boolean;
   verification: { sources: { url: string; title: string }[] };
 };
@@ -111,7 +112,39 @@ export async function pickRound(userId: string, mode: Mode, onlyCategories?: str
     .sort((a, b) => Date.parse(p.get(a.id)!.due_at) - Date.parse(p.get(b.id)!.due_at));
   const fresh = shuffle(playable.filter((q) => !p.has(q.id))).sort((a, b) => Number(b.team_got_wrong) - Number(a.team_got_wrong));
   const rest = shuffle(playable.filter((q) => p.has(q.id) && Date.parse(p.get(q.id)!.due_at) > now));
-  return [...due, ...fresh, ...rest].slice(0, size).map((q) => q.id);
+  const ordered = [...due, ...fresh, ...rest];
+  if (mode === 'parovi') return pickBoards(ordered.map((q) => q.id));
+  return ordered.slice(0, size).map((q) => q.id);
+}
+
+/**
+ * Poveži parove: groups the ordered ids into boards of 4 questions from one category,
+ * each with a short prompt and no two equal answers. Returns the boards flattened (4 ids per board, in order).
+ */
+async function pickBoards(ordered: string[]) {
+  const rows = must(await createAdminClient().from('questions').select('id, category, data->>shortPrompt, data->>answer').in('id', ordered)) as {
+    id: string;
+    category: string;
+    shortPrompt: string | null;
+    answer: string;
+  }[];
+  const byId = new Map(rows.map((r) => [r.id, r]));
+  const open = new Map<string, string[]>();
+  const boards: string[][] = [];
+  for (const id of ordered) {
+    const r = byId.get(id);
+    if (!r?.shortPrompt) continue;
+    const bucket = open.get(r.category) ?? [];
+    if (bucket.some((other) => normalize(byId.get(other)!.answer) === normalize(r.answer))) continue;
+    bucket.push(id);
+    open.set(r.category, bucket);
+    if (bucket.length === PAROVI.boardSize) {
+      boards.push(bucket);
+      open.delete(r.category);
+      if (boards.length === PAROVI.boards) break;
+    }
+  }
+  return boards.flat();
 }
 
 const runOver = (runStart: number, now: number) => now > runStart + BRZA.seconds * 1000 + BRZA.graceMs;
@@ -130,6 +163,7 @@ export function runStart(userId: string, runToken: string) {
 export async function serveQuestion(userId: string, id: string, mode: Mode, challengeId?: number, run?: number): Promise<ServedQuestion> {
   if (challengeId === undefined && (await lockedForPractice(userId)).has(id)) throw new Error('Question is in the current challenge');
   if (mode === 'brza' && run === undefined) throw new Error('Brza runda needs a run');
+  if (mode === 'parovi') throw new Error('Poveži parove is served as a board');
   const { q, hint } = await loadQuestion(id);
   const proposal = mode === 'tocno' ? (Math.random() < 0.5 ? q.answer : shuffle(q.distractors)[0]) : undefined;
   const served: ServedQuestion = {
@@ -275,18 +309,7 @@ export async function submitAnswer(userId: string, token: string, given: string)
     };
   }
 
-  // Outside the weekly challenge a question scores only on its first attempt of the week.
-  const earlier = must(
-    await createAdminClient()
-      .from('attempts')
-      .select('id')
-      .eq('user_id', userId)
-      .eq('question_id', q.id)
-      .is('challenge_id', null)
-      .neq('mode', 'kartice')
-      .gte('created_at', weekStart(now).toISOString())
-      .limit(1),
-  );
+  const earlier = await scoredThisWeek(userId, q.id, now);
   // Brza runda: the combo counts this run's correct answers in a row (from the server's own records), including this one.
   let combo: number | undefined;
   if (t.m === 'brza') {
@@ -302,7 +325,7 @@ export async function submitAnswer(userId: string, token: string, given: string)
     const before = runAttempts.findIndex((a) => !a.is_correct);
     combo = comboMultiplier(check.correct ? (before === -1 ? runAttempts.length : before) + 1 : 0);
   }
-  const points = check.correct && !earlier.length ? Math.round(score.points * (combo ?? 1)) : 0;
+  const points = check.correct && !earlier ? Math.round(score.points * (combo ?? 1)) : 0;
 
   await record(userId, q, t.m, t.t, given, check.correct, points, now);
   return {
@@ -313,11 +336,74 @@ export async function submitAnswer(userId: string, token: string, given: string)
     base: points ? base : 0,
     // Speed bonus only; in Brza runda `points` also includes the combo.
     bonus: points ? score.points - base : 0,
-    repeatThisWeek: check.correct && earlier.length > 0,
+    repeatThisWeek: check.correct && earlier,
     newBadges: await checkBadges(userId),
     ...(combo !== undefined && { combo }),
   };
 }
+
+/** Outside the weekly challenge a question scores only on its first attempt of the week. */
+async function scoredThisWeek(userId: string, questionId: string, now: Date) {
+  const earlier = must(
+    await createAdminClient()
+      .from('attempts')
+      .select('id')
+      .eq('user_id', userId)
+      .eq('question_id', questionId)
+      .is('challenge_id', null)
+      .neq('mode', 'kartice')
+      .gte('created_at', weekStart(now).toISOString())
+      .limit(1),
+  );
+  return earlier.length > 0;
+}
+
+/** Poveži parove board as the browser sees it: prompts in order, answers shuffled; the pairing stays on the server. */
+export type ServedBoard = { token: string; category: string; prompts: { id: string; prompt: string }[]; answers: string[] };
+export type BoardPair = { id: string; question: string; prompt: string; given: string; result: AnswerResult };
+
+export async function serveBoard(userId: string, ids: string[]): Promise<ServedBoard> {
+  if (ids.length !== PAROVI.boardSize) throw new Error('Bad board');
+  const locked = await lockedForPractice(userId);
+  if (ids.some((id) => locked.has(id))) throw new Error('Question is in the current challenge');
+  const qs = await Promise.all(ids.map(async (id) => (await loadQuestion(id)).q));
+  const answers = new Set(qs.map((q) => normalize(q.answer)));
+  if (qs.some((q) => !q.shortPrompt || q.category !== qs[0].category) || answers.size !== qs.length) throw new Error('Bad board');
+  return {
+    token: signToken({ u: userId, q: ids.join(','), m: 'parovi', t: Date.now() }),
+    category: qs[0].category,
+    prompts: qs.map((q) => ({ id: q.id, prompt: q.shortPrompt! })),
+    answers: shuffle(qs.map((q) => q.answer)),
+  };
+}
+
+/** Checks the pairing (prompt id -> chosen answer). Every pair is scored and recorded like a separate question. */
+export async function submitBoard(userId: string, token: string, pairs: Record<string, string>) {
+  const t = await checkToken(userId, token, false);
+  if (t.m !== 'parovi') throw new Error('Invalid token');
+  const now = new Date();
+  const results: BoardPair[] = [];
+  for (const id of t.q.split(',')) {
+    const { q } = await loadQuestion(id);
+    const given = String(pairs[id] ?? '');
+    const correct = given === q.answer;
+    const score = scoreAnswer(q.difficulty, now.getTime() - t.t, 'parovi');
+    const base = Math.round(score.base * score.multiplier);
+    const earlier = await scoredThisWeek(userId, q.id, now);
+    const points = correct && !earlier ? score.points : 0;
+    await record(userId, q, 'parovi', t.t, given, correct, points, now);
+    results.push({
+      id,
+      question: q.question,
+      prompt: q.shortPrompt ?? '',
+      given,
+      result: { ...reveal(q), correct, typo: false, points, base: points ? base : 0, bonus: points ? points - base : 0, repeatThisWeek: correct && earlier, newBadges: [] },
+    });
+  }
+  return { pairs: results, newBadges: await checkBadges(userId) };
+}
+
+const normalize = (s: string) => normalizeVariants(s)[0];
 
 /** Flashcard flip: reveals the answer and how many days "Znao sam" would push the card. */
 export async function flipCard(userId: string, token: string) {

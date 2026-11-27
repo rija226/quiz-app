@@ -20,6 +20,10 @@ assert.equal(scoreAnswer(3, 60_000, 'upisi').points, 450);
 assert.equal(scoreAnswer(1, 0, 'upisi').points, 225);
 assert.equal(scoreAnswer(2, 0, 'tocno').points, 150);
 assert.equal(scoreAnswer(1, 0, 'brza').points, 150);
+// Poveži parove: x0.75, bonus fades over 60 s per board.
+assert.equal(scoreAnswer(2, 0, 'parovi').points, 225);
+assert.equal(scoreAnswer(2, 30_000, 'parovi').points, 188);
+assert.equal(scoreAnswer(2, 60_000, 'parovi').points, 150);
 
 // Brza runda combo: the 3rd correct answer in a row gets x1.5, the 5th x2, the 10th and later x3.
 assert.deepEqual([0, 1, 2, 3, 4, 5, 9, 10, 25].map(comboMultiplier), [1, 1, 1, 1.5, 1.5, 2, 2, 3, 3]);
