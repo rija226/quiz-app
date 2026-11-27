@@ -1,7 +1,7 @@
 // Self-check for week boundaries, scoring, Leitner and answer checking. Run: npm run check
 import assert from 'node:assert/strict';
 import { checkTypedAnswer } from '../src/lib/answer-check';
-import { comboMultiplier, dayStreak, isoWeek, nextProgress, scoreAnswer, weekStart } from '../src/lib/game-rules';
+import { clueMultiplier, comboMultiplier, dayStreak, estimateRange, estimateScore, isoWeek, nextProgress, scoreAnswer, weekStart } from '../src/lib/game-rules';
 import { recommendFocus } from '../src/lib/team';
 import { signToken, verifyToken } from '../src/lib/question-token';
 
@@ -24,6 +24,28 @@ assert.equal(scoreAnswer(1, 0, 'brza').points, 150);
 assert.equal(scoreAnswer(2, 0, 'parovi').points, 225);
 assert.equal(scoreAnswer(2, 30_000, 'parovi').points, 188);
 assert.equal(scoreAnswer(2, 60_000, 'parovi').points, 150);
+
+// Tragovi: 1 clue x2, 2 x1.5, 3 x1, question shown x0.5.
+assert.deepEqual([1, 2, 3, 4].map(clueMultiplier), [2, 1.5, 1, 0.5]);
+assert.equal(scoreAnswer(1, 60_000, 'tragovi').points * clueMultiplier(1), 200);
+
+// Procjena broja: linear closeness, "correct" only very close.
+assert.deepEqual(estimateScore(1886, 1886, true), { off: 0, closeness: 1, correct: true });
+assert.equal(estimateScore(1888, 1886, true).correct, true);
+assert.equal(estimateScore(1889, 1886, true).correct, false);
+assert.equal(estimateScore(1898.5, 1886, true).closeness, 0.5);
+assert.equal(estimateScore(1950, 1886, true).closeness, 0);
+assert.equal(estimateScore(1200, 1000, false).closeness, 0.2);
+assert.equal(estimateScore(1040, 1000, false).correct, true);
+assert.equal(estimateScore(5, 4, false).closeness, 0);
+assert.equal(estimateScore(NaN, 4, false).closeness, 0);
+for (const [vals, isYear] of [[[1886, 1865, 1876, 1901], true], [[1338, 1205, 1150, 1420], false], [[4, 3, 5, 6], false], [[2021, 2018, 2019, 2023], true]] as [number[], boolean][]) {
+  for (const r of [0, 0.5, 0.999]) {
+    const range = estimateRange(vals, isYear, () => r);
+    assert.ok(vals.every((v) => v >= range.min && v <= range.max), JSON.stringify({ vals, range }));
+    assert.ok(range.max - range.min > Math.max(...vals) - Math.min(...vals));
+  }
+}
 
 // Brza runda combo: the 3rd correct answer in a row gets x1.5, the 5th x2, the 10th and later x3.
 assert.deepEqual([0, 1, 2, 3, 4, 5, 9, 10, 25].map(comboMultiplier), [1, 1, 1, 1.5, 1.5, 2, 2, 3, 3]);

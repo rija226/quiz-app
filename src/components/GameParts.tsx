@@ -314,11 +314,12 @@ const Explain = styled(motion.section)<{ $correct: boolean }>`
   }
 `;
 
-export function ExplanationCard({ correct, info, result, showAnswer }: { correct: boolean; info: Reveal; result?: AnswerResult; showAnswer: boolean }) {
+/** `label` replaces the "✓ Točno!" / "✕ Netočno" heading (Procjena broja grades by closeness). */
+export function ExplanationCard({ correct, info, result, showAnswer, label }: { correct: boolean; info: Reveal; result?: AnswerResult; showAnswer: boolean; label?: string }) {
   return (
     <Explain $correct={correct} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.32 }} aria-live="polite">
       <header>
-        <span>{correct ? '✓ Točno!' : '✕ Netočno'}</span>
+        <span>{label ?? (correct ? '✓ Točno!' : '✕ Netočno')}</span>
         {result && <small>{result.correct ? pointsLine(result) : 'Ide u Moje greške'}</small>}
       </header>
       {showAnswer && (

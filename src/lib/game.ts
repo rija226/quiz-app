@@ -2,7 +2,7 @@
 import { checkTypedAnswer, normalizeVariants, type CheckableQuestion } from './answer-check';
 import { checkBadges, type EarnedBadge } from './badges';
 import { lockedForPractice, nextChallengeSlot } from './challenge';
-import { BOX_DAYS, BRZA, comboMultiplier, dayStreak, GODINE, MODES, nextProgress, PAROVI, scoreAnswer, TRUE_FALSE, weekStart, zagrebDate, type Mode } from './game-rules';
+import { BOX_DAYS, BRZA, clueMultiplier, comboMultiplier, dayStreak, estimateRange, estimateScore, GODINE, MODES, nextProgress, PAROVI, scoreAnswer, TRAGOVI, TRUE_FALSE, weekStart, zagrebDate, type Mode } from './game-rules';
 import { signToken, verifyToken } from './question-token';
 import { createAdminClient } from './supabase/server';
 
@@ -14,6 +14,7 @@ type QuestionData = CheckableQuestion & {
   difficulty: 1 | 2 | 3;
   explanation: string;
   shortPrompt?: string;
+  clues?: string[];
   teamGotWrong?: boolean;
   verification: { sources: { url: string; title: string }[] };
 };
@@ -30,6 +31,10 @@ export type ServedQuestion = {
   options?: string[];
   /** Točno ili netočno: the answer to judge (the real one or a distractor, 50/50). */
   proposal?: string;
+  /** Procjena broja: slider range (always contains the answer, never centred on it). */
+  range?: { min: number; max: number; step: number };
+  /** Tragovi: the clues revealed so far (the question text stays empty until all three are out). */
+  clues?: string[];
 };
 
 export type Reveal = {
@@ -49,6 +54,12 @@ export type AnswerResult = Reveal & {
   challengeFinished?: boolean;
   /** Brza runda: the combo multiplier applied to this answer. */
   combo?: number;
+  /** Procjena broja: the guess, the answer, how far off and the share of points (0–1). */
+  estimate?: { given: number | null; answer: number; off: number; closeness: number };
+  /** Tragovi: how much was revealed when answering (4 = the question), plus the full question and clues. */
+  revealed?: number;
+  question?: string;
+  clues?: string[];
 };
 
 const shuffle = <T>(a: T[]) => {
@@ -90,12 +101,17 @@ async function loadQuestion(id: string) {
 export async function pickRound(userId: string, mode: Mode, onlyCategories?: string[]): Promise<string[]> {
   const db = createAdminClient();
   const [questions, progress, locked] = await Promise.all([
-    db.from('questions').select('id, format, category, team_got_wrong').eq('archived', false).then(must),
+    db.from('questions').select('id, format, category, answer_type, team_got_wrong, clues:data->clues').eq('archived', false).then(must),
     db.from('user_progress').select('question_id, due_at, in_mistakes').eq('user_id', userId).then(must),
     lockedForPractice(userId),
   ]);
-  const playable = (questions as { id: string; format: string; category: string; team_got_wrong: boolean }[]).filter(
-    (q) => (mode === 'kartice' || q.format !== 'list') && !locked.has(q.id) && (!onlyCategories?.length || onlyCategories.includes(q.category)),
+  const playable = (questions as { id: string; format: string; category: string; answer_type: string; team_got_wrong: boolean; clues: string[] | null }[]).filter(
+    (q) =>
+      (mode === 'kartice' || q.format !== 'list') &&
+      (mode !== 'procjena' || q.answer_type === 'number' || q.answer_type === 'year') &&
+      (mode !== 'tragovi' || (q.clues?.length ?? 0) > 0) &&
+      !locked.has(q.id) &&
+      (!onlyCategories?.length || onlyCategories.includes(q.category)),
   );
   const p = new Map((progress as { question_id: string; due_at: string; in_mistakes: boolean }[]).map((r) => [r.question_id, r]));
   const size = MODES[mode].roundSize;
@@ -187,6 +203,19 @@ export async function serveQuestion(userId: string, id: string, mode: Mode, chal
   if (q.format === 'anagram') served.scrambled = shuffle([...q.answer.toLocaleUpperCase('hr').replace(/\s/g, '')]).join('');
   if (mode === 'ponudeni' || mode === 'greske' || mode === 'brza') served.options = shuffle([q.answer, ...q.distractors]);
   if (proposal !== undefined) served.proposal = proposal;
+  if (mode === 'procjena') {
+    if (q.numericValue === undefined) throw new Error('Not an estimate question');
+    const values = [q.numericValue, ...q.distractors.map(Number).filter(Number.isFinite)];
+    served.range = estimateRange(values, q.answerType === 'year');
+  }
+  if (mode === 'tragovi') {
+    if (q.clues?.length !== 3) throw new Error('No clues');
+    const servedAt = verifyToken(served.token)!.t;
+    must(await createAdminClient().from('clue_reveals').insert({ user_id: userId, question_id: q.id, served_at: new Date(servedAt).toISOString(), revealed: 1 }));
+    served.question = '';
+    delete served.hint;
+    served.clues = q.clues.slice(0, 1);
+  }
   return served;
 }
 
@@ -271,8 +300,17 @@ export async function submitAnswer(userId: string, token: string, given: string)
   const now = new Date();
   const { q } = await loadQuestion(t.q);
   if (t.m === 'brza' && (t.r === undefined || runOver(t.r, now.getTime()))) throw new Error('Time is up');
-  const check =
-    t.m === 'tocno'
+  // Procjena broja: scored by closeness; "correct" (for repetition) only when very close.
+  const estimate =
+    t.m === 'procjena' && q.numericValue !== undefined
+      ? (() => {
+          const guess = given.trim() === '' ? NaN : Number(given.replace(/\s/g, '').replace(',', '.'));
+          return { given: guess, answer: q.numericValue, ...estimateScore(guess, q.numericValue, q.answerType === 'year') };
+        })()
+      : undefined;
+  const check = estimate
+    ? { correct: estimate.correct, typo: false }
+    : t.m === 'tocno'
       ? { correct: TRUE_FALSE.includes(given as (typeof TRUE_FALSE)[number]) && (given === 'Točno') === (t.p === q.answer), typo: false }
       : MODES[t.m].typed
         ? checkTypedAnswer(given, q)
@@ -327,7 +365,23 @@ export async function submitAnswer(userId: string, token: string, given: string)
     const before = runAttempts.findIndex((a) => !a.is_correct);
     combo = comboMultiplier(check.correct ? (before === -1 ? runAttempts.length : before) + 1 : 0);
   }
-  const points = check.correct && !earlier ? Math.round(score.points * (combo ?? 1)) : 0;
+  // Tragovi: the multiplier depends on how many clues the server revealed for this serving.
+  let revealed: number | undefined;
+  if (t.m === 'tragovi') {
+    const row = must(
+      await createAdminClient()
+        .from('clue_reveals')
+        .select('revealed')
+        .eq('user_id', userId)
+        .eq('question_id', q.id)
+        .eq('served_at', new Date(t.t).toISOString())
+        .maybeSingle(),
+    ) as { revealed: number } | null;
+    if (!row) throw new Error('Unknown serving');
+    revealed = row.revealed;
+  }
+  const factor = estimate ? estimate.closeness : check.correct ? (combo ?? 1) * (revealed ? clueMultiplier(revealed) : 1) : 0;
+  const points = !earlier ? Math.round(score.points * factor) : 0;
 
   await record(userId, q, t.m, t.t, given, check.correct, points, now);
   return {
@@ -335,13 +389,31 @@ export async function submitAnswer(userId: string, token: string, given: string)
     correct: check.correct,
     typo: Boolean(check.typo),
     points,
-    base: points ? base : 0,
+    base: points ? Math.round(base * (estimate?.closeness ?? 1)) : 0,
     // Speed bonus only; in Brza runda `points` also includes the combo.
-    bonus: points ? score.points - base : 0,
-    repeatThisWeek: check.correct && earlier,
+    bonus: points ? (estimate ? points - Math.round(base * estimate.closeness) : score.points - base) : 0,
+    repeatThisWeek: (check.correct || (estimate?.closeness ?? 0) > 0) && earlier,
     newBadges: await checkBadges(userId),
     ...(combo !== undefined && { combo }),
+    ...(estimate && {
+      estimate: { given: Number.isFinite(estimate.given) ? estimate.given : null, answer: estimate.answer, off: estimate.off, closeness: estimate.closeness },
+    }),
+    ...(revealed !== undefined && { revealed, question: q.question, clues: q.clues }),
   };
+}
+
+/** Tragovi: reveals the next clue (after the third, the question itself) and remembers it on the server. */
+export async function nextClue(userId: string, token: string) {
+  const t = await checkToken(userId, token, false);
+  if (t.m !== 'tragovi') throw new Error('Invalid token');
+  const db = createAdminClient();
+  const key = { user_id: userId, question_id: t.q, served_at: new Date(t.t).toISOString() };
+  const row = must(await db.from('clue_reveals').select('revealed').match(key).maybeSingle()) as { revealed: number } | null;
+  if (!row) throw new Error('Unknown serving');
+  const revealed = Math.min(TRAGOVI.multipliers.length, row.revealed + 1);
+  if (revealed !== row.revealed) must(await db.from('clue_reveals').update({ revealed }).match(key));
+  const { q } = await loadQuestion(t.q);
+  return { revealed, multiplier: clueMultiplier(revealed), clues: q.clues!.slice(0, Math.min(3, revealed)), question: revealed > 3 ? q.question : undefined };
 }
 
 /** Outside the weekly challenge a question scores only on its first attempt of the week. */

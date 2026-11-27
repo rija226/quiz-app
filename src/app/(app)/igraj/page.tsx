@@ -20,6 +20,8 @@ export default async function PlayPage() {
         <ModeCard href="/igraj/brza" icon="bolt" tone="electric" title="Brza runda" text="60 sekundi. Niz točnih množi bodove." />
         <ModeCard href="/igraj/parovi" icon="link" tone="violet" title="Poveži parove" text="Četiri pojma, četiri odgovora. Spoji ih." />
         <ModeCard href="/igraj/godine" icon="timeline" tone="teal" title="Poredaj po godini" text="Pet događaja. Što je bilo prije?" />
+        <ModeCard href="/igraj/procjena" icon="target" tone="pink" title="Procjena broja" text="Koliko? Kada? Što bliže, to više bodova." />
+        <ModeCard href="/igraj/tragovi" icon="search" tone="electric" title="Tragovi" text="Tri traga, od najtežeg. Što prije pogodiš, više bodova." />
         <ModeCard href="/igraj/kartice" icon="cards" tone="bronze" title="Kartice" text="Okreni, sjeti se, budi iskren." />
         <ModeCard href="/igraj/greske" icon="cross" tone="red" title="Moje greške" text="Samo ono što si promašio." badge={stats.mistakes ? String(stats.mistakes) : undefined} danger />
         <ModeCard href="/izazov" icon="trophy" tone="gold" title="Tjedni izazov" text="20 pitanja, ista za cijelu ekipu." />

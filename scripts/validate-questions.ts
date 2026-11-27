@@ -25,6 +25,7 @@ type Question = {
   numericValue?: number;
   distractors: string[];
   explanation: string;
+  clues?: string[];
   difficulty: 1 | 2 | 3;
   derivedFrom?: string;
   verification: { status: "verified" | "conflict" | "needs_review"; sources: Source[]; checkedAt: string; note?: string };
@@ -72,6 +73,12 @@ for (const q of questions) {
   if (q.distractors?.length !== 3) err(id, `needs exactly 3 distractors, has ${q.distractors?.length}`);
   for (const d of q.distractors ?? []) if (accepted.has(normalize(d))) err(id, `distractor equals an accepted answer: ${d}`);
   if (new Set(q.distractors?.map(normalize)).size !== q.distractors?.length) err(id, "duplicate distractors");
+
+  // Tragovi: exactly 3 clues, none of which gives away an accepted answer.
+  if (q.clues !== undefined) {
+    if (q.clues.length !== 3 || q.clues.some((c) => !c.trim())) err(id, "clues must be 3 non-empty strings");
+    for (const c of q.clues) for (const a of accepted) if (a.length >= 3 && normalize(c).includes(a)) err(id, `clue gives away the answer: ${c}`);
+  }
 
   if (q.format === "abc") {
     if (!q.options?.length || !q.options.some((o) => accepted.has(normalize(o)))) err(id, "abc options must contain the answer");

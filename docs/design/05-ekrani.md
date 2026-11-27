@@ -68,6 +68,8 @@ S `TabBar active="igraj"`.
 | Brza runda | „60 sekundi. Niz točnih množi bodove.” | strelica | `/igraj/brza` |
 | Poveži parove | „Četiri pojma, četiri odgovora. Spoji ih.” | strelica | `/igraj/parovi` |
 | Poredaj po godini | „Pet događaja. Što je bilo prije?” | strelica | `/igraj/godine` |
+| Procjena broja | „Koliko? Kada? Što bliže, to više bodova.” | strelica | `/igraj/procjena` |
+| Tragovi | „Tri traga, od najtežeg. Što prije pogodiš, više bodova.” | strelica | `/igraj/tragovi` |
 | Kartice | „Okreni, sjeti se, budi iskren.” | strelica | `/igraj/kartice` |
 | Moje greške | „Samo ono što si promašio.” | broj grešaka (crvena pilula) | `/igraj/greske` |
 | Tjedni izazov | „20 pitanja, isti za cijelu ekipu.” | „Novo” (puna zlatna pilula) | `/izazov` |
@@ -148,6 +150,25 @@ Runda ima 4 niza po 5 događaja (pitanja s godinom i kratkim opisom, iz bilo koj
 4. Ispod: „Povuci događaj za ručku ili ga pomakni strelicama.” i `Button primary` „Provjeri” („Provjeravam…”).
 5. **Otkrivanje:** redak ostaje gdje ga je igrač stavio, zeleni rub i „✓ 1522.” ako je na pravom mjestu, crveni i „✕ 1908.” ako nije. `PointsPopup` za zbroj niza, zatim kartica s točnim poretkom (kategorija, „1522. · Prvo oplovljavanje Zemlje”, objašnjenje, izvori) i „Sljedeći niz” (na zadnjem „Pogledaj rezultat”).
 Događaj je točan kad je na svom mjestu u točnom poretku; svaki se boduje i pamti kao zasebno pitanje (×1), pogrešno smješteni idu u Moje greške.
+
+## 8e. Procjena broja · `/igraj/procjena`
+
+Runda ima 15 pitanja kojima je odgovor broj ili godina.
+1. `RoundTopBar` („Pitanje 3 od 15”, bonus do 45 s), `CategoryChip`, pitanje.
+2. Kartica s velikim brojem (`displayXl`, zlatni; godine s točkom „1886.”), klizač preko cijele širine i krajevi raspona ispod („1850.” / „1943.”). Raspon računa poslužitelj i nikad nije centriran na odgovor.
+3. Ispod: polje „Ili upiši godinu” / „Ili upiši broj” (sinkronizirano s klizačem) i `Button primary` „Provjeri” („Provjeravam…”), te „Što bliže, to više bodova. Pun iznos samo za pogodak u broj.”
+4. **Otkrivanje:** `PointsPopup`, „Točno: 1889.”, „Tvoja procjena: 1902. · Promašaj: 13 godina”, „48 % bodova” (ili „Predaleko za bodove” / „Već bodovano ovaj tjedan”), zatim `ExplanationCard` s naslovom prema blizini: „✓ Pogodak!”, „✓ Vrlo blizu” (±2 godine ili ±5 %), „≈ Blizu” (zeleni rub, ima bodova) ili „✕ Predaleko” (crveni rub).
+Bodovi padaju linearno od punog iznosa do 0 na ±25 godina ili ±25 % odgovora. Za ponavljanje i Moje greške točno je samo „Vrlo blizu” ili bolje.
+
+## 8f. Tragovi · `/igraj/tragovi`
+
+Runda ima 10 pitanja s tri provjerena traga.
+1. `RoundTopBar` („Pitanje 2 od 10”, bonus do 45 s), `CategoryChip`, naslov „Pogodi iz tragova”.
+2. Tragovi kao numerirane kartice (zlatni broj), prvi odmah, ostali se pojavljuju jedan po jedan. Nakon trećeg traga naslov postaje samo pitanje.
+3. Iznad polja zlatno: „Točan odgovor sada vrijedi ×2” (×1,5, ×1, ×0,5). Polje „Tvoj odgovor” kao u Upiši odgovor, ispod pomoćni tekst.
+4. Gumbi: `Button secondary` „Sljedeći trag (×1,5)”, nakon trećeg „Pokaži pitanje (×0,5)”, a kad je i pitanje otvoreno „Ne znam”; `Button primary` „Provjeri”.
+5. **Otkrivanje:** svi tragovi i pitanje, „Pogođeno nakon 2 traga · ×1,5” (ili pomoćni tekst za netočno), `ExplanationCard` s točnim odgovorom i izvorima, „Sljedeće pitanje”.
+Koliko je tragova otvoreno pamti poslužitelj (tablica `clue_reveals`); bodovi = obični bodovi × množitelj otvorenoga.
 
 ## 9. Rezultat runde · `/runda/[id]/rezultat`
 

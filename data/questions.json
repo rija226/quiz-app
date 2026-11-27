@@ -2455,10 +2455,19 @@
           {
             "url": "https://en.wikipedia.org/wiki/Faraday_cage",
             "title": "Faraday cage – Wikipedia"
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Michael_Faraday",
+            "title": "Michael Faraday – Wikipedia"
           }
         ],
         "checkedAt": "2026-11-26"
-      }
+      },
+      "clues": [
+        "Kao dječak bio je knjigovežin šegrt.",
+        "Bio je asistent kemičara Humphryja Davyja.",
+        "Otkrio je elektromagnetsku indukciju."
+      ]
     },
     {
       "id": "p-2026-11-23-r1-02",
@@ -7687,10 +7696,19 @@
           {
             "url": "https://en.wikipedia.org/wiki/A_Brief_History_of_Time",
             "title": "A Brief History of Time – Wikipedia"
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Stephen_Hawking",
+            "title": "Stephen Hawking – Wikipedia"
           }
         ],
         "checkedAt": "2026-11-27"
-      }
+      },
+      "clues": [
+        "Od 1979. do 2009. bio je Lucasov profesor matematike na Sveučilištu u Cambridgeu.",
+        "Desetljećima je bolovao od bolesti motoričkih neurona i govorio preko računalnog sintetizatora glasa.",
+        "Napisao je knjigu Kratka povijest vremena."
+      ]
     },
     {
       "id": "p-2026-11-17-r1-03",
@@ -7817,10 +7835,19 @@
           {
             "url": "https://en.wikipedia.org/wiki/Hakuna_matata",
             "title": "Hakuna matata – Wikipedia"
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Swahili_language",
+            "title": "Swahili language – Wikipedia"
           }
         ],
         "checkedAt": "2026-11-27"
-      }
+      },
+      "clues": [
+        "Pripada bantu jezicima.",
+        "Službeni je jezik Tanzanije i Kenije.",
+        "Iz tog jezika dolazi izraz Hakuna matata."
+      ]
     },
     {
       "id": "p-2026-11-17-r1-06",
@@ -8170,10 +8197,19 @@
           {
             "url": "https://en.wikipedia.org/wiki/Margarita",
             "title": "Margarita – Wikipedia"
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Tequila",
+            "title": "Tequila – Wikipedia"
           }
         ],
         "checkedAt": "2026-11-27"
-      }
+      },
+      "clues": [
+        "Proizvodi se od plave agave.",
+        "Ime je dobila po gradu u meksičkoj saveznoj državi Jalisco.",
+        "Najpoznatije je meksičko žestoko piće."
+      ]
     },
     {
       "id": "p-2026-11-17-r1-abc3",
@@ -8214,10 +8250,19 @@
           {
             "url": "https://en.wikipedia.org/wiki/T%C3%BApac_Amaru_II",
             "title": "Túpac Amaru II – Wikipedia"
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Inca_Empire",
+            "title": "Inca Empire – Wikipedia"
           }
         ],
         "checkedAt": "2026-11-27"
-      }
+      },
+      "clues": [
+        "Glavni grad carstva bio je Cuzco.",
+        "Carstvo su srušili španjolski konkvistadori predvođeni Franciscom Pizarrom.",
+        "Bilo je to najveće carstvo u predkolumbovskoj Americi."
+      ]
     },
     {
       "id": "p-2026-11-17-r1-abc4",
@@ -8434,10 +8479,19 @@
           {
             "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Earth",
             "title": "Atmosphere of Earth – Wikipedia"
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Nitrogen",
+            "title": "Nitrogen – Wikipedia"
           }
         ],
         "checkedAt": "2026-11-27"
-      }
+      },
+      "clues": [
+        "Otkrio ga je škotski liječnik Daniel Rutherford 1772.",
+        "Kemijski mu je simbol N, a atomski broj 7.",
+        "Čini oko 78 % Zemljine atmosfere."
+      ]
     },
     {
       "id": "p-2026-11-17-r2-pik1b",
@@ -8565,10 +8619,19 @@
           {
             "url": "https://en.wikipedia.org/wiki/Jason_Bourne",
             "title": "Jason Bourne – Wikipedia"
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Matt_Damon",
+            "title": "Matt Damon – Wikipedia"
           }
         ],
         "checkedAt": "2026-11-27"
-      }
+      },
+      "clues": [
+        "Rođen je 1970. u Cambridgeu u Massachusettsu, a studirao je na Harvardu.",
+        "S Benom Affleckom osvojio je Oscara za scenarij filma Dobri Will Hunting.",
+        "Glumio je agenta Jasona Bournea."
+      ]
     },
     {
       "id": "p-2026-11-17-r2-pik2b",
@@ -8794,7 +8857,12 @@
           }
         ],
         "checkedAt": "2026-11-27"
-      }
+      },
+      "clues": [
+        "Na sveučilištu je igrala košarku za Sjevernu Karolinu.",
+        "Na Olimpijskim igrama u Sydneyju 2000. osvojila je pet medalja.",
+        "Medalje su joj oduzete nakon što je priznala da je uzimala steroide."
+      ]
     },
     {
       "id": "p-2026-11-17-r2-pov1",
@@ -8839,7 +8907,12 @@
           }
         ],
         "checkedAt": "2026-11-27"
-      }
+      },
+      "clues": [
+        "Praizveden je 1877. u moskovskom Boljšoj teatru.",
+        "Glazbu je skladao Petar Iljič Čajkovski.",
+        "Glavne su uloge Odette i Odile."
+      ]
     },
     {
       "id": "p-2026-11-17-r2-pov3",
@@ -9107,10 +9180,19 @@
           {
             "url": "https://en.wikipedia.org/wiki/Bloomsday",
             "title": "Bloomsday – Wikipedia"
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/James_Joyce",
+            "title": "James Joyce – Wikipedia"
           }
         ],
         "checkedAt": "2026-11-27"
-      }
+      },
+      "clues": [
+        "Rođen je 1882. u Dublinu, a umro je 1941.",
+        "Napisao je zbirku pripovijedaka Dublinci i roman Portret umjetnika u mladosti.",
+        "Svakog 16. lipnja u njegovu se čast slavi Bloomsday."
+      ]
     },
     {
       "id": "p-2026-11-17-r3-od4",
@@ -9195,10 +9277,19 @@
           {
             "url": "https://en.wikipedia.org/wiki/Conium_maculatum",
             "title": "Conium maculatum – Wikipedia"
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Socrates",
+            "title": "Socrates – Wikipedia"
           }
         ],
         "checkedAt": "2026-11-27"
-      }
+      },
+      "clues": [
+        "Gotovo sve što o njemu znamo dolazi iz djela njegovih učenika, ponajprije Platona i Ksenofonta.",
+        "Atenski ga je sud 399. pr. Kr. osudio na smrt zbog bezbožnosti i kvarenja mladeži.",
+        "Smrtnu je kaznu izvršio ispivši kukutu."
+      ]
     },
     {
       "id": "p-2026-11-17-r3-od6",
@@ -9238,10 +9329,19 @@
           {
             "url": "https://en.wikipedia.org/wiki/Coiba",
             "title": "Coiba – Wikipedia"
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Panama",
+            "title": "Panama – Wikipedia"
           }
         ],
         "checkedAt": "2026-11-27"
-      }
+      },
+      "clues": [
+        "Valuta joj je balboa, uz američki dolar.",
+        "Graniči s Kostarikom i Kolumbijom.",
+        "Kroz nju prolazi kanal koji spaja Atlantski i Tihi ocean."
+      ]
     },
     {
       "id": "p-2026-11-17-r3-aso1",
@@ -9460,7 +9560,12 @@
           }
         ],
         "checkedAt": "2026-11-27"
-      }
+      },
+      "clues": [
+        "Nalazi se na otoku Oahu.",
+        "U njegovoj je blizini Pearl Harbor.",
+        "Glavni je i najveći grad Havaja."
+      ]
     },
     {
       "id": "p-2026-11-17-r3-bl3",
@@ -9592,7 +9697,12 @@
           }
         ],
         "checkedAt": "2026-11-27"
-      }
+      },
+      "clues": [
+        "Rođen je 1685. u Halleu, a većinu je karijere proveo u Londonu.",
+        "Napisao je Glazbu na vodi i Glazbu za kraljevski vatromet.",
+        "Skladao je oratorij Mesija."
+      ]
     },
     {
       "id": "p-2026-11-17-r3-bl6",
@@ -9635,7 +9745,12 @@
           }
         ],
         "checkedAt": "2026-11-27"
-      }
+      },
+      "clues": [
+        "Žena mu je bila Andromaha, a sin Astijanakt.",
+        "U Trojanskom ratu ubio je Patrokla.",
+        "Ubio ga je Ahilej, sin Peleja i Tetide."
+      ]
     },
     {
       "id": "p-2026-11-17-r3-nab",
@@ -9858,10 +9973,19 @@
           {
             "url": "https://en.wikipedia.org/wiki/Mother_sauce",
             "title": "French mother sauces – Wikipedia"
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/B%C3%A9chamel_sauce",
+            "title": "Béchamel sauce – Wikipedia"
           }
         ],
         "checkedAt": "2026-11-27"
-      }
+      },
+      "clues": [
+        "Pod tim se imenom prvi put spominje 1733. u kuharici Vincenta La Chapellea.",
+        "Radi se od mlijeka i zaprške od maslaca i brašna.",
+        "Jedan je od pet osnovnih umaka francuske kuhinje."
+      ]
     },
     {
       "id": "p-2026-11-19-r1-03",
@@ -9903,10 +10027,19 @@
           {
             "url": "https://hr.wikipedia.org/wiki/Maraton_la%C4%91a",
             "title": "Maraton lađa – Wikipedija"
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Neretva",
+            "title": "Neretva – Wikipedia"
           }
         ],
         "checkedAt": "2026-11-27"
-      }
+      },
+      "clues": [
+        "Izvire u Bosni i Hercegovini.",
+        "Ulijeva se u Jadransko more kod Ploča.",
+        "Prolazi kroz Mostar i Metković."
+      ]
     },
     {
       "id": "p-2026-11-19-r1-04",
@@ -9951,7 +10084,12 @@
           }
         ],
         "checkedAt": "2026-11-27"
-      }
+      },
+      "clues": [
+        "Spaja Egejsko i Mramorno more.",
+        "Uz njega se 1915. vodila bitka za Galipolje.",
+        "U antici se zvao Helespont."
+      ]
     },
     {
       "id": "p-2026-11-19-r1-05",
@@ -9993,10 +10131,19 @@
           {
             "url": "https://en.wikipedia.org/wiki/Moons_of_Uranus",
             "title": "Moons of Uranus – Wikipedia"
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Uranus",
+            "title": "Uranus – Wikipedia"
           }
         ],
         "checkedAt": "2026-11-27"
-      }
+      },
+      "clues": [
+        "Otkrio ga je William Herschel 1781.",
+        "Os vrtnje nagnuta mu je za oko 98 stupnjeva, pa se oko Sunca gotovo kotrlja.",
+        "Sedmi je planet od Sunca."
+      ]
     },
     {
       "id": "p-2026-11-19-r1-06",
@@ -10083,7 +10230,12 @@
           }
         ],
         "checkedAt": "2026-11-27"
-      }
+      },
+      "clues": [
+        "Pravi se od zrnaca griza.",
+        "Od 2020. nalazi se na UNESCO-ovu popisu nematerijalne kulturne baštine.",
+        "Tradicionalno je jelo Magreba."
+      ]
     },
     {
       "id": "p-2026-11-19-r1-09",
@@ -10313,7 +10465,12 @@
           }
         ],
         "checkedAt": "2026-11-27"
-      }
+      },
+      "clues": [
+        "Glavni mu je grad Dili.",
+        "Neovisnost je međunarodno priznata 20. svibnja 2002.",
+        "Do 1975. bio je portugalska kolonija."
+      ]
     },
     {
       "id": "p-2026-11-19-r1-abc2",
@@ -10668,10 +10825,19 @@
           {
             "url": "https://en.wikipedia.org/wiki/Curse_of_the_Bambino",
             "title": "Curse of the Bambino – Wikipedia"
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Boston_Red_Sox",
+            "title": "Boston Red Sox – Wikipedia"
           }
         ],
         "checkedAt": "2026-11-27"
-      }
+      },
+      "clues": [
+        "Domaće utakmice igraju na stadionu Fenway Park.",
+        "Nakon sezone 1919. prodali su Babea Rutha New York Yankeesima.",
+        "Svjetsku seriju osvojili su 2004., prvi put nakon 86 godina."
+      ]
     },
     {
       "id": "p-2026-11-19-r2-pik1c",
@@ -10848,10 +11014,19 @@
           {
             "url": "https://en.wikipedia.org/wiki/100_Greatest_Britons",
             "title": "Great Britons – Wikipedia"
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Isambard_Kingdom_Brunel",
+            "title": "Isambard Kingdom Brunel – Wikipedia"
           }
         ],
         "checkedAt": "2026-11-27"
-      }
+      },
+      "clues": [
+        "Projektirao je parobrode Great Western, Great Britain i Great Eastern.",
+        "Izgradio je željeznicu Great Western Railway.",
+        "Projektirao je viseći most Clifton u Bristolu."
+      ]
     },
     {
       "id": "p-2026-11-19-r2-pik3a",
@@ -11073,10 +11248,19 @@
           {
             "url": "https://www.pbs.org/show/ongtupqa",
             "title": "Öngtupqa – PBS"
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Grand_Canyon",
+            "title": "Grand Canyon – Wikipedia"
           }
         ],
         "checkedAt": "2026-11-27"
-      }
+      },
+      "clues": [
+        "Dubok je oko 1,8 kilometara.",
+        "Izdubila ga je rijeka Colorado.",
+        "Nalazi se u Arizoni."
+      ]
     },
     {
       "id": "p-2026-11-19-r2-pov3",
@@ -11209,7 +11393,12 @@
           }
         ],
         "checkedAt": "2026-11-27"
-      }
+      },
+      "clues": [
+        "Glavnu ulogu, vratara M. Gustavea, igra Ralph Fiennes.",
+        "Radnja se zbiva u izmišljenoj republici Zubrowki.",
+        "Režirao ga je Wes Anderson."
+      ]
     },
     {
       "id": "p-2026-11-19-r2-pt1c",
@@ -11298,7 +11487,12 @@
           }
         ],
         "checkedAt": "2026-11-27"
-      }
+      },
+      "clues": [
+        "Nalazi se u nacionalnom parku Canaima u Venezueli.",
+        "Pada s ruba planine Auyán-tepui.",
+        "Ime je dobio po američkom pilotu Jimmieju Angelu."
+      ]
     },
     {
       "id": "p-2026-11-19-r2-pt2c",
@@ -11381,10 +11575,19 @@
           {
             "url": "https://en.wikipedia.org/wiki/Pasteurization",
             "title": "Pasteurization – Wikipedia"
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Louis_Pasteur",
+            "title": "Louis Pasteur – Wikipedia"
           }
         ],
         "checkedAt": "2026-11-27"
-      }
+      },
+      "clues": [
+        "Rođen je 1822. u Doleu u Francuskoj.",
+        "Razvio je cjepiva protiv bjesnoće i antraksa.",
+        "Po njemu se zove postupak zagrijavanja hrane i pića kojim se uništavaju mikroorganizmi."
+      ]
     },
     {
       "id": "p-2026-11-19-r3-od2",
@@ -11474,10 +11677,19 @@
           {
             "url": "https://en.wikipedia.org/wiki/The_Art_of_Fugue",
             "title": "The Art of Fugue – Wikipedia"
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Johann_Sebastian_Bach",
+            "title": "Johann Sebastian Bach – Wikipedia"
           }
         ],
         "checkedAt": "2026-11-27"
-      }
+      },
+      "clues": [
+        "Od 1723. bio je Thomaskantor, kantor crkve svetog Tome u Leipzigu.",
+        "Skladao je Brandenburške koncerte i Muku po Mateju.",
+        "Umro je 1750., a nedovršeno mu je ostalo Umijeće fuge."
+      ]
     },
     {
       "id": "p-2026-11-19-r3-od4",
@@ -11517,10 +11729,19 @@
           {
             "url": "https://en.wikipedia.org/wiki/J._Edgar_Hoover",
             "title": "J. Edgar Hoover – Wikipedia"
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Federal_Bureau_of_Investigation",
+            "title": "Federal Bureau of Investigation – Wikipedia"
           }
         ],
         "checkedAt": "2026-11-27"
-      }
+      },
+      "clues": [
+        "Sjedište mu je u zgradi J. Edgar Hoover u Washingtonu.",
+        "Dio je Ministarstva pravosuđa SAD-a.",
+        "Osnovan je 1908. kao Bureau of Investigation."
+      ]
     },
     {
       "id": "p-2026-11-19-r3-od5",
@@ -11966,10 +12187,19 @@
           {
             "url": "https://en.wikipedia.org/wiki/Fibonacci_sequence",
             "title": "Fibonacci sequence – Wikipedia"
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Fibonacci",
+            "title": "Fibonacci – Wikipedia"
           }
         ],
         "checkedAt": "2026-11-27"
-      }
+      },
+      "clues": [
+        "Bio je talijanski matematičar iz Pise.",
+        "Knjigom Liber Abaci iz 1202. proširio je hindu-arapske brojke po Europi.",
+        "Po njemu je nazvan niz 0, 1, 1, 2, 3, 5, 8, 13…"
+      ]
     },
     {
       "id": "p-2026-11-19-r3-bl5",

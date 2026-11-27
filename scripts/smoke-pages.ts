@@ -20,7 +20,7 @@ try {
   await supabase.auth.signInWithPassword({ email, password });
   const cookie = [...jar].map(([k, v]) => `${k}=${v}`).join('; ');
 
-  for (const path of ['/', '/igraj', '/igraj/ponudeni', '/igraj/upisi', '/igraj/kartice', '/igraj/greske', '/igraj/tocno', '/igraj/brza', '/igraj/parovi', '/igraj/godine', '/ljestvica', '/ljestvica?razdoblje=ukupna', '/profil', '/postavke', '/dobrodoslica', '/izazov', '/izazov/igraj', '/tim']) {
+  for (const path of ['/', '/igraj', '/igraj/ponudeni', '/igraj/upisi', '/igraj/kartice', '/igraj/greske', '/igraj/tocno', '/igraj/brza', '/igraj/parovi', '/igraj/godine', '/igraj/procjena', '/igraj/tragovi','/ljestvica', '/ljestvica?razdoblje=ukupna', '/profil', '/postavke', '/dobrodoslica', '/izazov', '/izazov/igraj', '/tim']) {
     const res = await fetch(BASE + path, { headers: { cookie }, redirect: 'manual' });
     const html = await res.text();
     const bad = res.status !== 200 || /Application error|Runtime Error|digest/i.test(html);

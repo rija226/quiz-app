@@ -3,6 +3,8 @@ import { BrzaRunda } from '@/components/BrzaRunda';
 import { Flashcards } from '@/components/Flashcards';
 import { Godine } from '@/components/Godine';
 import { Parovi } from '@/components/Parovi';
+import { Procjena } from '@/components/Procjena';
+import { Tragovi } from '@/components/Tragovi';
 import { Round } from '@/components/Round';
 import { ButtonLink, Card, Lead, Screen, Title } from '@/components/ui';
 import { pickRound } from '@/lib/game';
@@ -40,5 +42,7 @@ export default async function ModePage({ params, searchParams }: Props) {
   if (mode === 'brza') return <BrzaRunda key={Date.now()} ids={ids} />;
   if (mode === 'parovi') return <Parovi key={Date.now()} ids={ids} />;
   if (mode === 'godine') return <Godine key={Date.now()} ids={ids} />;
+  if (mode === 'procjena') return <Procjena key={Date.now()} ids={ids} />;
+  if (mode === 'tragovi') return <Tragovi key={Date.now()} ids={ids} />;
   return <Round key={Date.now()} mode={mode} ids={ids} />;
 }

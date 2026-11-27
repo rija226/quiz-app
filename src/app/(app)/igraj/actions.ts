@@ -49,6 +49,11 @@ export async function submitTimeline(token: string, order: string[]) {
   return game.submitTimeline(profile.id, String(token), (Array.isArray(order) ? order : []).map(String));
 }
 
+export async function nextClue(token: string) {
+  const { profile } = await requireMember();
+  return game.nextClue(profile.id, String(token));
+}
+
 export async function flipCard(token: string) {
   const { profile } = await requireMember();
   return game.flipCard(profile.id, String(token));

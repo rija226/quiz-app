@@ -14,7 +14,46 @@ export const MODES = {
   brza: { multiplier: 1, typed: false, ranked: true, roundSize: 40, bonusSec: 30 },
   parovi: { multiplier: 0.75, typed: false, ranked: true, roundSize: 20, bonusSec: 60 },
   godine: { multiplier: 1, typed: false, ranked: true, roundSize: 20, bonusSec: 60 },
+  procjena: { multiplier: 1, typed: false, ranked: true, roundSize: 15, bonusSec: 45 },
+  tragovi: { multiplier: 1, typed: true, ranked: true, roundSize: 10, bonusSec: 45 },
 } as const;
+
+/** Tragovi: points multiplier by how much was revealed (1, 2 or 3 clues, or the question itself after the third). */
+export const TRAGOVI = { multipliers: [2, 1.5, 1, 0.5] } as const;
+export const clueMultiplier = (revealed: number) => TRAGOVI.multipliers[Math.min(Math.max(revealed, 1), TRAGOVI.multipliers.length) - 1];
+
+/**
+ * Procjena broja: points fall linearly from full (exact) to 0 at ±25 years or ±25 % of the answer.
+ * For spaced repetition an estimate counts as correct within ±2 years or ±5 %.
+ */
+export const PROCJENA = { yearTolerance: 25, numberShare: 0.25, closeYears: 2, closeShare: 0.05 } as const;
+
+/**
+ * Slider range for an estimate, from the answer and its distractors, widened by a random amount on each side
+ * so the answer is not simply in the middle. Always contains every value.
+ */
+export function estimateRange(values: number[], isYear: boolean, rand = Math.random) {
+  const lo = Math.min(...values);
+  const hi = Math.max(...values);
+  const base = Math.max(hi - lo, isYear ? 20 : Math.max(4, Math.abs(hi) * 0.2));
+  const rawMin = lo - base * (0.3 + 0.7 * rand());
+  const rawMax = hi + base * (0.3 + 0.7 * rand());
+  const span = rawMax - rawMin;
+  const step = span <= 300 ? 1 : 10 ** (Math.floor(Math.log10(span)) - 2);
+  let min = Math.floor(rawMin / step) * step;
+  let max = Math.ceil(rawMax / step) * step;
+  if (!isYear && lo >= 0) min = Math.max(0, min);
+  if (isYear) max = Math.max(hi, Math.min(max, new Date().getFullYear()));
+  return { min, max, step };
+}
+
+export function estimateScore(guess: number, answer: number, isYear: boolean) {
+  const off = Math.abs(guess - answer);
+  const tolerance = isYear ? PROCJENA.yearTolerance : Math.max(1, Math.abs(answer) * PROCJENA.numberShare);
+  const close = isYear ? off <= PROCJENA.closeYears : off <= Math.abs(answer) * PROCJENA.closeShare;
+  const closeness = Number.isFinite(guess) ? Math.round(Math.max(0, 1 - off / tolerance) * 1000) / 1000 : 0;
+  return { off, closeness, correct: Number.isFinite(guess) && close };
+}
 
 /** Poveži parove: boards of 4 short prompts and 4 answers from one category. */
 export const PAROVI = { boardSize: 4, boards: 5 } as const;
