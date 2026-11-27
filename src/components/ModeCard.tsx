@@ -15,6 +15,7 @@ const TONES = {
   green: theme.colors.state.correct,
   electric: theme.colors.blue.bright,
   violet: theme.categories.glazba.color,
+  teal: theme.categories.geografija.color,
 };
 
 export const ModeList = styled.nav`

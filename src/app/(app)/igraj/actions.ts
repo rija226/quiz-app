@@ -39,6 +39,16 @@ export async function submitBoard(token: string, pairs: Record<string, string>) 
   return game.submitBoard(profile.id, String(token), clean);
 }
 
+export async function serveTimeline(ids: string[]) {
+  const { profile } = await requireMember();
+  return game.serveTimeline(profile.id, (Array.isArray(ids) ? ids : []).map(String));
+}
+
+export async function submitTimeline(token: string, order: string[]) {
+  const { profile } = await requireMember();
+  return game.submitTimeline(profile.id, String(token), (Array.isArray(order) ? order : []).map(String));
+}
+
 export async function flipCard(token: string) {
   const { profile } = await requireMember();
   return game.flipCard(profile.id, String(token));

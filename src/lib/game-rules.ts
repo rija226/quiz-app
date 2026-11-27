@@ -13,10 +13,13 @@ export const MODES = {
   tocno: { multiplier: 0.5, typed: false, ranked: true, roundSize: 20, bonusSec: 30 },
   brza: { multiplier: 1, typed: false, ranked: true, roundSize: 40, bonusSec: 30 },
   parovi: { multiplier: 0.75, typed: false, ranked: true, roundSize: 20, bonusSec: 60 },
+  godine: { multiplier: 1, typed: false, ranked: true, roundSize: 20, bonusSec: 60 },
 } as const;
 
 /** Poveži parove: boards of 4 short prompts and 4 answers from one category. */
 export const PAROVI = { boardSize: 4, boards: 5 } as const;
+/** Poredaj po godini: boards of 5 events with different years, any category. */
+export const GODINE = { boardSize: 5, boards: 4 } as const;
 export type Mode = keyof typeof MODES;
 export const isMode = (m: string): m is Mode => m in MODES;
 

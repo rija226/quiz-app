@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { BrzaRunda } from '@/components/BrzaRunda';
 import { Flashcards } from '@/components/Flashcards';
+import { Godine } from '@/components/Godine';
 import { Parovi } from '@/components/Parovi';
 import { Round } from '@/components/Round';
 import { ButtonLink, Card, Lead, Screen, Title } from '@/components/ui';
@@ -38,5 +39,6 @@ export default async function ModePage({ params, searchParams }: Props) {
   if (mode === 'kartice') return <Flashcards key={Date.now()} ids={ids} />;
   if (mode === 'brza') return <BrzaRunda key={Date.now()} ids={ids} />;
   if (mode === 'parovi') return <Parovi key={Date.now()} ids={ids} />;
+  if (mode === 'godine') return <Godine key={Date.now()} ids={ids} />;
   return <Round key={Date.now()} mode={mode} ids={ids} />;
 }

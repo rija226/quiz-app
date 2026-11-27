@@ -2,7 +2,7 @@
 import { checkTypedAnswer, normalizeVariants, type CheckableQuestion } from './answer-check';
 import { checkBadges, type EarnedBadge } from './badges';
 import { lockedForPractice, nextChallengeSlot } from './challenge';
-import { BOX_DAYS, BRZA, comboMultiplier, dayStreak, MODES, nextProgress, PAROVI, scoreAnswer, TRUE_FALSE, weekStart, zagrebDate, type Mode } from './game-rules';
+import { BOX_DAYS, BRZA, comboMultiplier, dayStreak, GODINE, MODES, nextProgress, PAROVI, scoreAnswer, TRUE_FALSE, weekStart, zagrebDate, type Mode } from './game-rules';
 import { signToken, verifyToken } from './question-token';
 import { createAdminClient } from './supabase/server';
 
@@ -113,35 +113,37 @@ export async function pickRound(userId: string, mode: Mode, onlyCategories?: str
   const fresh = shuffle(playable.filter((q) => !p.has(q.id))).sort((a, b) => Number(b.team_got_wrong) - Number(a.team_got_wrong));
   const rest = shuffle(playable.filter((q) => p.has(q.id) && Date.parse(p.get(q.id)!.due_at) > now));
   const ordered = [...due, ...fresh, ...rest];
-  if (mode === 'parovi') return pickBoards(ordered.map((q) => q.id));
+  if (mode === 'parovi' || mode === 'godine') return pickBoards(ordered.map((q) => q.id), mode);
   return ordered.slice(0, size).map((q) => q.id);
 }
 
 /**
- * Poveži parove: groups the ordered ids into boards of 4 questions from one category,
- * each with a short prompt and no two equal answers. Returns the boards flattened (4 ids per board, in order).
+ * Groups the ordered ids into boards, all with a short prompt. Returns the boards flattened, in order.
+ * Poveži parove: 4 questions from one category, no two equal answers.
+ * Poredaj po godini: 5 year questions from any category, no two equal years.
  */
-async function pickBoards(ordered: string[]) {
-  const rows = must(await createAdminClient().from('questions').select('id, category, data->>shortPrompt, data->>answer').in('id', ordered)) as {
-    id: string;
-    category: string;
-    shortPrompt: string | null;
-    answer: string;
-  }[];
+async function pickBoards(ordered: string[], mode: 'parovi' | 'godine') {
+  const { boardSize, boards: count } = mode === 'parovi' ? PAROVI : GODINE;
+  const rows = must(
+    await createAdminClient().from('questions').select('id, category, data->>shortPrompt, data->>answer, data->>answerType').in('id', ordered),
+  ) as { id: string; category: string; shortPrompt: string | null; answer: string; answerType: string }[];
   const byId = new Map(rows.map((r) => [r.id, r]));
+  // Years are compared as answers too: a year question's answer is the year.
+  const key = (r: (typeof rows)[number]) => normalize(r.answer);
   const open = new Map<string, string[]>();
   const boards: string[][] = [];
   for (const id of ordered) {
     const r = byId.get(id);
-    if (!r?.shortPrompt) continue;
-    const bucket = open.get(r.category) ?? [];
-    if (bucket.some((other) => normalize(byId.get(other)!.answer) === normalize(r.answer))) continue;
+    if (!r?.shortPrompt || (mode === 'godine' && r.answerType !== 'year')) continue;
+    const group = mode === 'parovi' ? r.category : 'all';
+    const bucket = open.get(group) ?? [];
+    if (bucket.some((other) => key(byId.get(other)!) === key(r))) continue;
     bucket.push(id);
-    open.set(r.category, bucket);
-    if (bucket.length === PAROVI.boardSize) {
+    open.set(group, bucket);
+    if (bucket.length === boardSize) {
       boards.push(bucket);
-      open.delete(r.category);
-      if (boards.length === PAROVI.boards) break;
+      open.delete(group);
+      if (boards.length === count) break;
     }
   }
   return boards.flat();
@@ -163,7 +165,7 @@ export function runStart(userId: string, runToken: string) {
 export async function serveQuestion(userId: string, id: string, mode: Mode, challengeId?: number, run?: number): Promise<ServedQuestion> {
   if (challengeId === undefined && (await lockedForPractice(userId)).has(id)) throw new Error('Question is in the current challenge');
   if (mode === 'brza' && run === undefined) throw new Error('Brza runda needs a run');
-  if (mode === 'parovi') throw new Error('Poveži parove is served as a board');
+  if (mode === 'parovi' || mode === 'godine') throw new Error('This mode is served as a board');
   const { q, hint } = await loadQuestion(id);
   const proposal = mode === 'tocno' ? (Math.random() < 0.5 ? q.answer : shuffle(q.distractors)[0]) : undefined;
   const served: ServedQuestion = {
@@ -401,6 +403,56 @@ export async function submitBoard(userId: string, token: string, pairs: Record<s
     });
   }
   return { pairs: results, newBadges: await checkBadges(userId) };
+}
+
+/** Poredaj po godini board as the browser sees it: events in a shuffled order, without years. */
+export type ServedTimeline = { token: string; items: { id: string; prompt: string }[] };
+export type TimelineItem = { id: string; question: string; category: string; prompt: string; year: number; placed: number; result: AnswerResult };
+
+export async function serveTimeline(userId: string, ids: string[]): Promise<ServedTimeline> {
+  if (ids.length !== GODINE.boardSize) throw new Error('Bad board');
+  const locked = await lockedForPractice(userId);
+  if (ids.some((id) => locked.has(id))) throw new Error('Question is in the current challenge');
+  const qs = await Promise.all(ids.map(async (id) => (await loadQuestion(id)).q));
+  if (qs.some((q) => q.answerType !== 'year' || !q.shortPrompt) || new Set(qs.map((q) => q.numericValue)).size !== qs.length) throw new Error('Bad board');
+  const sorted = [...qs].sort((a, b) => a.numericValue! - b.numericValue!).map((q) => q.id);
+  // Never start with the board already in the right order.
+  let items = shuffle(qs);
+  while (items.every((q, i) => q.id === sorted[i])) items = shuffle(qs);
+  return {
+    token: signToken({ u: userId, q: ids.join(','), m: 'godine', t: Date.now() }),
+    items: items.map((q) => ({ id: q.id, prompt: q.shortPrompt! })),
+  };
+}
+
+/** Checks the order (oldest first). An event is correct when it sits where it belongs; each one is scored and recorded. */
+export async function submitTimeline(userId: string, token: string, order: string[]) {
+  const t = await checkToken(userId, token, false);
+  if (t.m !== 'godine') throw new Error('Invalid token');
+  const ids = t.q.split(',');
+  if (order.length !== ids.length || [...order].sort().join() !== [...ids].sort().join()) throw new Error('Bad order');
+  const now = new Date();
+  const qs = await Promise.all(order.map(async (id) => (await loadQuestion(id)).q));
+  const sorted = [...qs].sort((a, b) => a.numericValue! - b.numericValue!).map((q) => q.id);
+  const items: TimelineItem[] = [];
+  for (const [placed, q] of qs.entries()) {
+    const correct = sorted[placed] === q.id;
+    const score = scoreAnswer(q.difficulty, now.getTime() - t.t, 'godine');
+    const base = Math.round(score.base * score.multiplier);
+    const earlier = await scoredThisWeek(userId, q.id, now);
+    const points = correct && !earlier ? score.points : 0;
+    await record(userId, q, 'godine', t.t, `${placed + 1}. mjesto`, correct, points, now);
+    items.push({
+      id: q.id,
+      question: q.question,
+      category: q.category,
+      prompt: q.shortPrompt ?? '',
+      year: q.numericValue!,
+      placed,
+      result: { ...reveal(q), correct, typo: false, points, base: points ? base : 0, bonus: points ? points - base : 0, repeatThisWeek: correct && earlier, newBadges: [] },
+    });
+  }
+  return { items, newBadges: await checkBadges(userId) };
 }
 
 const normalize = (s: string) => normalizeVariants(s)[0];

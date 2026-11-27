@@ -12151,6 +12151,849 @@
         "checkedAt": "2026-11-27",
         "note": "The song is confirmed on hr.wikipedia (Ivana Brkić), but the lyric line was not found in a fetched source."
       }
+    },
+    {
+      "id": "g-000031",
+      "origin": "generated",
+      "seenOn": [],
+      "format": "single",
+      "category": "Povijest",
+      "tags": [
+        "SAD",
+        "Lincoln",
+        "atentati"
+      ],
+      "question": "Koje je godine John Wilkes Booth u Fordovu kazalištu u Washingtonu smrtno ranio američkog predsjednika Abrahama Lincolna?",
+      "answer": "1865",
+      "acceptedAnswers": [
+        "1865",
+        "1865."
+      ],
+      "answerType": "year",
+      "numericValue": 1865,
+      "shortPrompt": "Atentat na Lincolna",
+      "distractors": [
+        "1861",
+        "1863",
+        "1868"
+      ],
+      "explanation": "Booth je pucao 14. travnja 1865., a Lincoln je od rana umro sutradan, 15. travnja.",
+      "difficulty": 2,
+      "derivedFrom": "p-2026-11-17-r2-pik2b",
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Assassination_of_Abraham_Lincoln",
+            "title": "Assassination of Abraham Lincoln – Wikipedia"
+          },
+          {
+            "url": "https://www.enciklopedija.hr/clanak/lincoln-abraham",
+            "title": "Lincoln, Abraham – Hrvatska enciklopedija"
+          }
+        ],
+        "checkedAt": "2026-11-27"
+      }
+    },
+    {
+      "id": "g-000032",
+      "origin": "generated",
+      "seenOn": [],
+      "format": "single",
+      "category": "Književnost",
+      "tags": [
+        "Joyce",
+        "Irska",
+        "romani"
+      ],
+      "question": "Koje je godine prvi put objavljen roman Uliks Jamesa Joycea?",
+      "answer": "1922",
+      "acceptedAnswers": [
+        "1922",
+        "1922."
+      ],
+      "answerType": "year",
+      "numericValue": 1922,
+      "shortPrompt": "Objavljen Joyceov Uliks",
+      "distractors": [
+        "1914",
+        "1918",
+        "1926"
+      ],
+      "explanation": "Joyce je na romanu radio sedam godina, a tiskan je u Parizu.",
+      "difficulty": 2,
+      "derivedFrom": "p-2026-11-17-r3-od3",
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Ulysses_(novel)",
+            "title": "Ulysses (novel) – Wikipedia"
+          },
+          {
+            "url": "https://enciklopedija.hr/natuknica.aspx?ID=29397",
+            "title": "Joyce, James – Hrvatska enciklopedija"
+          }
+        ],
+        "checkedAt": "2026-11-27"
+      }
+    },
+    {
+      "id": "g-000033",
+      "origin": "generated",
+      "seenOn": [],
+      "format": "single",
+      "category": "Povijest",
+      "tags": [
+        "istraživači",
+        "Venecija"
+      ],
+      "question": "Koje je godine u Veneciji umro Marko Polo?",
+      "answer": "1324",
+      "acceptedAnswers": [
+        "1324",
+        "1324."
+      ],
+      "answerType": "year",
+      "numericValue": 1324,
+      "shortPrompt": "Smrt Marka Pola",
+      "distractors": [
+        "1298",
+        "1311",
+        "1337"
+      ],
+      "explanation": "Umro je 8. siječnja 1324.; prema Hrvatskoj enciklopediji rođen je 1254. u Veneciji ili na Korčuli.",
+      "difficulty": 3,
+      "derivedFrom": "p-2026-11-19-r1-10",
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Marco_Polo",
+            "title": "Marco Polo – Wikipedia"
+          },
+          {
+            "url": "https://www.enciklopedija.hr/clanak/polo-marko",
+            "title": "Polo, Marko – Hrvatska enciklopedija"
+          }
+        ],
+        "checkedAt": "2026-11-27"
+      }
+    },
+    {
+      "id": "g-000034",
+      "origin": "generated",
+      "seenOn": [],
+      "format": "single",
+      "category": "Književnost",
+      "tags": [
+        "Goethe",
+        "drama"
+      ],
+      "question": "Koje je godine objavljen prvi dio Goetheova Fausta?",
+      "answer": "1808",
+      "acceptedAnswers": [
+        "1808",
+        "1808."
+      ],
+      "answerType": "year",
+      "numericValue": 1808,
+      "shortPrompt": "Prvi dio Fausta",
+      "distractors": [
+        "1786",
+        "1799",
+        "1815"
+      ],
+      "explanation": "Prvi dio objavljen je 1808., a drugi je Goethe dovršio 1831.",
+      "difficulty": 2,
+      "derivedFrom": "p-2026-11-19-r3-bl1",
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Goethe%27s_Faust",
+            "title": "Goethe's Faust – Wikipedia"
+          },
+          {
+            "url": "https://www.enciklopedija.hr/clanak/goethe-johann-wolfgang",
+            "title": "Goethe, Johann Wolfgang – Hrvatska enciklopedija"
+          }
+        ],
+        "checkedAt": "2026-11-27"
+      }
+    },
+    {
+      "id": "g-000035",
+      "origin": "generated",
+      "seenOn": [],
+      "format": "single",
+      "category": "Povijest",
+      "tags": [
+        "SAD",
+        "organizacije"
+      ],
+      "question": "Koje je godine u Washingtonu osnovan ured koji danas nosi ime FBI (prvotno Bureau of Investigation)?",
+      "answer": "1908",
+      "acceptedAnswers": [
+        "1908",
+        "1908."
+      ],
+      "answerType": "year",
+      "numericValue": 1908,
+      "shortPrompt": "Osnivanje FBI-ja",
+      "distractors": [
+        "1898",
+        "1917",
+        "1924"
+      ],
+      "explanation": "Osnovan je 26. srpnja 1908. kao Istražni ured, a ime FBI nosi od 1935.",
+      "difficulty": 2,
+      "derivedFrom": "p-2026-11-19-r3-od4",
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Federal_Bureau_of_Investigation",
+            "title": "Federal Bureau of Investigation – Wikipedia"
+          },
+          {
+            "url": "https://enciklopedija.hr/clanak/fbi",
+            "title": "FBI – Hrvatska enciklopedija"
+          }
+        ],
+        "checkedAt": "2026-11-27"
+      }
+    },
+    {
+      "id": "g-000036",
+      "origin": "generated",
+      "seenOn": [],
+      "format": "single",
+      "category": "Povijest",
+      "tags": [
+        "brodovi",
+        "katastrofe"
+      ],
+      "question": "Koje je godine na prvom putovanju iz Southamptona u New York potonuo Titanic?",
+      "answer": "1912",
+      "acceptedAnswers": [
+        "1912",
+        "1912."
+      ],
+      "answerType": "year",
+      "numericValue": 1912,
+      "shortPrompt": "Potonuće Titanica",
+      "distractors": [
+        "1908",
+        "1915",
+        "1921"
+      ],
+      "explanation": "Potonuo je u noći s 14. na 15. travnja 1912. nakon udara u ledeni brijeg; život je izgubilo oko 1500 ljudi.",
+      "difficulty": 1,
+      "derivedFrom": "p-2026-11-23-r3-aso1",
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Titanic",
+            "title": "Titanic – Wikipedia"
+          },
+          {
+            "url": "https://enciklopedija.hr/natuknica.aspx?ID=61476",
+            "title": "Titanic – Hrvatska enciklopedija"
+          }
+        ],
+        "checkedAt": "2026-11-27"
+      }
+    },
+    {
+      "id": "g-000037",
+      "origin": "generated",
+      "seenOn": [],
+      "format": "single",
+      "category": "Znanost",
+      "tags": [
+        "biologija",
+        "evolucija"
+      ],
+      "question": "Koje je godine Charles Darwin objavio djelo O podrijetlu vrsta?",
+      "answer": "1859",
+      "acceptedAnswers": [
+        "1859",
+        "1859."
+      ],
+      "answerType": "year",
+      "numericValue": 1859,
+      "shortPrompt": "O podrijetlu vrsta",
+      "distractors": [
+        "1831",
+        "1848",
+        "1871"
+      ],
+      "explanation": "Knjiga je objavljena 24. studenoga 1859.; Darwin ju je pripremao 22 godine.",
+      "difficulty": 2,
+      "derivedFrom": "p-2026-11-04-r1-04",
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/On_the_Origin_of_Species",
+            "title": "On the Origin of Species – Wikipedia"
+          },
+          {
+            "url": "https://enciklopedija.hr/clanak/darwin-charles",
+            "title": "Darwin, Charles – Hrvatska enciklopedija"
+          }
+        ],
+        "checkedAt": "2026-11-27"
+      }
+    },
+    {
+      "id": "g-000038",
+      "origin": "generated",
+      "seenOn": [],
+      "format": "single",
+      "category": "Povijest",
+      "tags": [
+        "istraživači",
+        "Magellan"
+      ],
+      "question": "Koje se godine brod Victoria vratio u Španjolsku i tako dovršio prvo putovanje oko svijeta?",
+      "answer": "1522",
+      "acceptedAnswers": [
+        "1522",
+        "1522."
+      ],
+      "answerType": "year",
+      "numericValue": 1522,
+      "shortPrompt": "Prvo oplovljavanje Zemlje",
+      "distractors": [
+        "1492",
+        "1507",
+        "1534"
+      ],
+      "explanation": "Od Magellanove ekspedicije vratio se samo jedan brod, Victoria, pod vodstvom Juana Sebastiána Elcana, 6. rujna 1522.",
+      "difficulty": 2,
+      "derivedFrom": "p-2026-11-04-r1-abc1",
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Magellan_expedition",
+            "title": "Magellan expedition – Wikipedia"
+          },
+          {
+            "url": "https://enciklopedija.hr/clanak/magalhaes-fernao-de",
+            "title": "Magalhães, Fernão de – Hrvatska enciklopedija"
+          }
+        ],
+        "checkedAt": "2026-11-27"
+      }
+    },
+    {
+      "id": "g-000039",
+      "origin": "generated",
+      "seenOn": [],
+      "format": "single",
+      "category": "Znanost",
+      "tags": [
+        "izumi",
+        "zvuk"
+      ],
+      "question": "Koje je godine Thomas Alva Edison izumio fonograf, prvi uređaj koji je snimio i reproducirao zvuk?",
+      "answer": "1877",
+      "acceptedAnswers": [
+        "1877",
+        "1877."
+      ],
+      "answerType": "year",
+      "numericValue": 1877,
+      "shortPrompt": "Edisonov fonograf",
+      "distractors": [
+        "1867",
+        "1885",
+        "1895"
+      ],
+      "explanation": "Prvi fonograf snimao je zvuk na valjak s kositrom.",
+      "difficulty": 2,
+      "derivedFrom": "p-2026-10-28-r2-pik2c",
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Phonograph",
+            "title": "Phonograph – Wikipedia"
+          },
+          {
+            "url": "https://www.enciklopedija.hr/clanak/fonograf",
+            "title": "fonograf – Hrvatska enciklopedija"
+          }
+        ],
+        "checkedAt": "2026-11-27"
+      }
+    },
+    {
+      "id": "g-000040",
+      "origin": "generated",
+      "seenOn": [],
+      "format": "single",
+      "category": "Povijest",
+      "tags": [
+        "Mongoli",
+        "vladari"
+      ],
+      "question": "Koje je godine umro Džingis-kan, osnivač Mongolskog Carstva?",
+      "answer": "1227",
+      "acceptedAnswers": [
+        "1227",
+        "1227."
+      ],
+      "answerType": "year",
+      "numericValue": 1227,
+      "shortPrompt": "Smrt Džingis-kana",
+      "distractors": [
+        "1194",
+        "1241",
+        "1279"
+      ],
+      "explanation": "Umro je u kolovozu 1227. pred Ninghsijem (danas Yinchuan); pravo mu je ime bilo Temudžin.",
+      "difficulty": 3,
+      "derivedFrom": "p-2026-11-23-r1-02",
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Genghis_Khan",
+            "title": "Genghis Khan – Wikipedia"
+          },
+          {
+            "url": "https://enciklopedija.hr/clanak/dzingis-kan",
+            "title": "Džingis-kan – Hrvatska enciklopedija"
+          }
+        ],
+        "checkedAt": "2026-11-27"
+      }
+    },
+    {
+      "id": "g-000041",
+      "origin": "generated",
+      "seenOn": [],
+      "format": "single",
+      "category": "Umjetnost",
+      "tags": [
+        "Pariz",
+        "kabaret"
+      ],
+      "question": "Koje je godine u podnožju Montmartrea otvoren pariški kabaret Moulin Rouge?",
+      "answer": "1889",
+      "acceptedAnswers": [
+        "1889",
+        "1889."
+      ],
+      "answerType": "year",
+      "numericValue": 1889,
+      "shortPrompt": "Otvaranje Moulin Rougea",
+      "distractors": [
+        "1871",
+        "1900",
+        "1912"
+      ],
+      "explanation": "Otvoren je 6. listopada 1889. kao plesna dvorana i danas je jedan od najstarijih aktivnih europskih kabareta.",
+      "difficulty": 2,
+      "derivedFrom": "p-2026-11-04-r1-dt3",
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Moulin_Rouge",
+            "title": "Moulin Rouge – Wikipedia"
+          },
+          {
+            "url": "https://www.enciklopedija.hr/clanak/moulin-rouge",
+            "title": "Moulin-Rouge – Hrvatska enciklopedija"
+          }
+        ],
+        "checkedAt": "2026-11-27"
+      }
+    },
+    {
+      "id": "g-000042",
+      "origin": "generated",
+      "seenOn": [],
+      "format": "single",
+      "category": "Film i TV",
+      "tags": [
+        "znanstvena fantastika",
+        "Heston"
+      ],
+      "question": "Koje je godine prikazan prvi film Planet majmuna s Charltonom Hestonom?",
+      "answer": "1968",
+      "acceptedAnswers": [
+        "1968",
+        "1968."
+      ],
+      "answerType": "year",
+      "numericValue": 1968,
+      "shortPrompt": "Prvi Planet majmuna",
+      "distractors": [
+        "1959",
+        "1972",
+        "1979"
+      ],
+      "explanation": "Film Franklina J. Schaffnera premijerno je prikazan 8. veljače 1968.",
+      "difficulty": 2,
+      "derivedFrom": "p-2026-11-17-r3-aso4",
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Planet_of_the_Apes_(1968_film)",
+            "title": "Planet of the Apes (1968 film) – Wikipedia"
+          },
+          {
+            "url": "https://www.enciklopedija.hr/clanak/heston-charlton",
+            "title": "Heston, Charlton – Hrvatska enciklopedija"
+          }
+        ],
+        "checkedAt": "2026-11-27"
+      }
+    },
+    {
+      "id": "g-000043",
+      "origin": "generated",
+      "seenOn": [],
+      "format": "single",
+      "category": "Film i TV",
+      "tags": [
+        "Disney",
+        "animirani film"
+      ],
+      "question": "Koje je godine izašao Disneyjev animirani film Kralj lavova?",
+      "answer": "1994",
+      "acceptedAnswers": [
+        "1994",
+        "1994."
+      ],
+      "answerType": "year",
+      "numericValue": 1994,
+      "shortPrompt": "Disneyjev Kralj lavova",
+      "distractors": [
+        "1989",
+        "1991",
+        "1998"
+      ],
+      "explanation": "Elton John dobio je Oscara za pjesmu Can You Feel the Love Tonight iz filma, napisanu s Timom Riceom.",
+      "difficulty": 1,
+      "derivedFrom": "p-2026-11-17-r1-05",
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/The_Lion_King",
+            "title": "The Lion King – Wikipedia"
+          },
+          {
+            "url": "https://www.enciklopedija.hr/clanak/elton-john",
+            "title": "Elton John – Hrvatska enciklopedija"
+          }
+        ],
+        "checkedAt": "2026-11-27"
+      }
+    },
+    {
+      "id": "g-000044",
+      "origin": "generated",
+      "seenOn": [],
+      "format": "single",
+      "category": "Znanost",
+      "tags": [
+        "izumi",
+        "telefon"
+      ],
+      "question": "Koje je godine Alexander Graham Bell dobio patent za telefon?",
+      "answer": "1876",
+      "acceptedAnswers": [
+        "1876",
+        "1876."
+      ],
+      "answerType": "year",
+      "numericValue": 1876,
+      "shortPrompt": "Bellov patent za telefon",
+      "distractors": [
+        "1854",
+        "1869",
+        "1885"
+      ],
+      "explanation": "Godinu poslije, 1877., zahvaljujući tom patentu osnovao je Bell Telephone Company, iz koje je nastao AT&T.",
+      "difficulty": 2,
+      "derivedFrom": "p-2026-11-23-r3-od6",
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Alexander_Graham_Bell",
+            "title": "Alexander Graham Bell – Wikipedia"
+          },
+          {
+            "url": "https://www.enciklopedija.hr/clanak/att",
+            "title": "AT&T – Hrvatska enciklopedija"
+          }
+        ],
+        "checkedAt": "2026-11-27"
+      }
+    },
+    {
+      "id": "g-000045",
+      "origin": "generated",
+      "seenOn": [],
+      "format": "single",
+      "category": "Znanost",
+      "tags": [
+        "fizika",
+        "elektricitet"
+      ],
+      "question": "Koje je godine Michael Faraday objavio pokuse kojima je otkrio elektromagnetsku indukciju?",
+      "answer": "1831",
+      "acceptedAnswers": [
+        "1831",
+        "1831."
+      ],
+      "answerType": "year",
+      "numericValue": 1831,
+      "shortPrompt": "Elektromagnetska indukcija",
+      "distractors": [
+        "1812",
+        "1847",
+        "1865"
+      ],
+      "explanation": "Faraday je pokazao da promjena magnetskog toka kroz zavoj žice inducira električni napon.",
+      "difficulty": 3,
+      "derivedFrom": "p-2026-11-23-r1-01",
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Electromagnetic_induction",
+            "title": "Electromagnetic induction – Wikipedia"
+          },
+          {
+            "url": "https://enciklopedija.hr/natuknica.aspx?ID=17628",
+            "title": "elektromagnetska indukcija – Hrvatska enciklopedija"
+          }
+        ],
+        "checkedAt": "2026-11-27"
+      }
+    },
+    {
+      "id": "g-000046",
+      "origin": "generated",
+      "seenOn": [],
+      "format": "single",
+      "category": "Film i TV",
+      "tags": [
+        "serije",
+        "Netflix",
+        "Koreja"
+      ],
+      "question": "Koje je godine na Netflixu objavljena južnokorejska serija Squid Game?",
+      "answer": "2021",
+      "acceptedAnswers": [
+        "2021",
+        "2021."
+      ],
+      "answerType": "year",
+      "numericValue": 2021,
+      "shortPrompt": "Premijera Squid Gamea",
+      "distractors": [
+        "2018",
+        "2019",
+        "2023"
+      ],
+      "explanation": "Serija je postala dostupna u 190 zemalja 17. rujna 2021.",
+      "difficulty": 1,
+      "derivedFrom": "p-2026-11-25-r3-bl6",
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Squid_Game",
+            "title": "Squid Game – Wikipedia"
+          },
+          {
+            "url": "https://about.netflix.com/en/news/squid-game-invites-you-to-deadly-childhood-games-on-september-17",
+            "title": "Squid Game invites you to deadly childhood games on September 17 – Netflix"
+          }
+        ],
+        "checkedAt": "2026-11-27"
+      }
+    },
+    {
+      "id": "g-000047",
+      "origin": "generated",
+      "seenOn": [],
+      "format": "single",
+      "category": "Povijest",
+      "tags": [
+        "SAD",
+        "spomenici"
+      ],
+      "question": "Koje je godine na ulazu u njujoršku luku posvećen Kip slobode?",
+      "answer": "1886",
+      "acceptedAnswers": [
+        "1886",
+        "1886."
+      ],
+      "answerType": "year",
+      "numericValue": 1886,
+      "shortPrompt": "Posvećen Kip slobode",
+      "distractors": [
+        "1865",
+        "1876",
+        "1901"
+      ],
+      "explanation": "Kip je dar francuskog naroda; dijelovi su izrađeni u Francuskoj, brodom prevezeni u SAD i sastavljeni 1886.",
+      "difficulty": 2,
+      "derivedFrom": "p-2026-11-17-r3-aso4",
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Statue_of_Liberty",
+            "title": "Statue of Liberty – Wikipedia"
+          },
+          {
+            "url": "https://www.enciklopedija.hr/clanak/kip-slobode",
+            "title": "Kip slobode – Hrvatska enciklopedija"
+          }
+        ],
+        "checkedAt": "2026-11-27"
+      }
+    },
+    {
+      "id": "g-000048",
+      "origin": "generated",
+      "seenOn": [],
+      "format": "single",
+      "category": "Sport",
+      "tags": [
+        "skijanje",
+        "olimpijske igre"
+      ],
+      "question": "Koje je godine Alberto Tomba na Olimpijskim igrama osvojio zlato i u slalomu i u veleslalomu?",
+      "answer": "1988",
+      "acceptedAnswers": [
+        "1988",
+        "1988."
+      ],
+      "answerType": "year",
+      "numericValue": 1988,
+      "shortPrompt": "Tombina dva olimpijska zlata",
+      "distractors": [
+        "1984",
+        "1992",
+        "1994"
+      ],
+      "explanation": "U Calgaryju 1988. pobijedio je u slalomu i veleslalomu, a 1992. u Albertvilleu ponovno je osvojio zlato u veleslalomu.",
+      "difficulty": 2,
+      "derivedFrom": "p-2026-11-25-r1-10",
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Alberto_Tomba",
+            "title": "Alberto Tomba – Wikipedia"
+          },
+          {
+            "url": "https://www.enciklopedija.hr/clanak/tomba-alberto",
+            "title": "Tomba, Alberto – Hrvatska enciklopedija"
+          }
+        ],
+        "checkedAt": "2026-11-27"
+      }
+    },
+    {
+      "id": "g-000049",
+      "origin": "generated",
+      "seenOn": [],
+      "format": "single",
+      "category": "Glazba",
+      "tags": [
+        "barok",
+        "skladatelji"
+      ],
+      "question": "Koje je godine u Leipzigu umro Johann Sebastian Bach?",
+      "answer": "1750",
+      "acceptedAnswers": [
+        "1750",
+        "1750."
+      ],
+      "answerType": "year",
+      "numericValue": 1750,
+      "shortPrompt": "Smrt J. S. Bacha",
+      "distractors": [
+        "1723",
+        "1741",
+        "1759"
+      ],
+      "explanation": "Umro je 28. srpnja 1750. u dobi od 65 godina; rođen je 1685. u Eisenachu.",
+      "difficulty": 2,
+      "derivedFrom": "p-2026-11-19-r3-od3",
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Johann_Sebastian_Bach",
+            "title": "Johann Sebastian Bach – Wikipedia"
+          },
+          {
+            "url": "https://www.enciklopedija.hr/clanak/bach-johann-sebastian",
+            "title": "Bach, Johann Sebastian – Hrvatska enciklopedija"
+          }
+        ],
+        "checkedAt": "2026-11-27"
+      }
+    },
+    {
+      "id": "g-000050",
+      "origin": "generated",
+      "seenOn": [],
+      "format": "single",
+      "category": "Sport",
+      "tags": [
+        "olimpijske igre",
+        "Grčka"
+      ],
+      "question": "Koje su godine u Ateni održane prve Olimpijske igre modernog doba?",
+      "answer": "1896",
+      "acceptedAnswers": [
+        "1896",
+        "1896."
+      ],
+      "answerType": "year",
+      "numericValue": 1896,
+      "shortPrompt": "Prve moderne Olimpijske igre",
+      "distractors": [
+        "1886",
+        "1900",
+        "1908"
+      ],
+      "explanation": "Igre u Ateni 1896. bile su prve međunarodne Olimpijske igre modernog doba.",
+      "difficulty": 1,
+      "derivedFrom": "p-2026-11-17-r3-aso1",
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/1896_Summer_Olympics",
+            "title": "1896 Summer Olympics – Wikipedia"
+          },
+          {
+            "url": "https://www.enciklopedija.hr/clanak/olimpijske-igre",
+            "title": "Olimpijske igre – Hrvatska enciklopedija"
+          }
+        ],
+        "checkedAt": "2026-11-27"
+      }
     }
   ]
 }

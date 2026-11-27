@@ -67,6 +67,7 @@ S `TabBar active="igraj"`.
 | Točno ili netočno | „Jedan ponuđeni odgovor. Je li točan?” | strelica | `/igraj/tocno` |
 | Brza runda | „60 sekundi. Niz točnih množi bodove.” | strelica | `/igraj/brza` |
 | Poveži parove | „Četiri pojma, četiri odgovora. Spoji ih.” | strelica | `/igraj/parovi` |
+| Poredaj po godini | „Pet događaja. Što je bilo prije?” | strelica | `/igraj/godine` |
 | Kartice | „Okreni, sjeti se, budi iskren.” | strelica | `/igraj/kartice` |
 | Moje greške | „Samo ono što si promašio.” | broj grešaka (crvena pilula) | `/igraj/greske` |
 | Tjedni izazov | „20 pitanja, isti za cijelu ekipu.” | „Novo” (puna zlatna pilula) | `/izazov` |
@@ -137,6 +138,16 @@ Runda ima 5 ploča po 4 para; na ploči su pitanja iz iste kategorije i nikad dv
 6. `Button primary` „Provjeri” (aktivan tek kad su spojena sva četiri; dok čeka „Provjeravam…”).
 7. **Otkrivanje:** redovi zeleni („✓ Uran”) ili crveni („✕ Saturn · točno: Uran”), `PointsPopup` za zbroj ploče, zatim kartica s objašnjenjem i izvorom za svaki par i „Sljedeća ploča” (na zadnjoj „Pogledaj rezultat”).
 Svaki par se boduje i pamti kao zasebno pitanje (×0,75), pogrešni idu u Moje greške.
+
+## 8d. Poredaj po godini · `/igraj/godine`
+
+Runda ima 4 niza po 5 događaja (pitanja s godinom i kratkim opisom, iz bilo koje kategorije, svaki s drugom godinom).
+1. `RoundTopBar` s oznakom „Niz 2 od 4” i `ElapsedTime` (bonus do 60 s po nizu). Bez niza točnih.
+2. Naslov „Poredaj od najstarijeg prema najnovijem”, iznad popisa oznaka „Najstarije”, ispod „Najnovije”.
+3. Pet redaka: ručka za povlačenje (šest točkica), redni broj 1–5, kratki opis događaja, strelice ↑ i ↓ (44 px; na krajevima onemogućene). Povlači se samo za ručku, pa se stranica na mobitelu i dalje normalno pomiče. Godine se ne prikazuju dok se ne provjeri.
+4. Ispod: „Povuci događaj za ručku ili ga pomakni strelicama.” i `Button primary` „Provjeri” („Provjeravam…”).
+5. **Otkrivanje:** redak ostaje gdje ga je igrač stavio, zeleni rub i „✓ 1522.” ako je na pravom mjestu, crveni i „✕ 1908.” ako nije. `PointsPopup` za zbroj niza, zatim kartica s točnim poretkom (kategorija, „1522. · Prvo oplovljavanje Zemlje”, objašnjenje, izvori) i „Sljedeći niz” (na zadnjem „Pogledaj rezultat”).
+Događaj je točan kad je na svom mjestu u točnom poretku; svaki se boduje i pamti kao zasebno pitanje (×1), pogrešno smješteni idu u Moje greške.
 
 ## 9. Rezultat runde · `/runda/[id]/rezultat`
 
