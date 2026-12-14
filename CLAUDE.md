@@ -248,7 +248,7 @@ Badges are awarded on the server and shown with a short celebration animation.
 ## Look and feel: TV quiz show
 
 - Dark navy background, gold and electric blue accents, soft spotlight gradients
-- Dramatic answer reveal: the chosen option glows amber for about 0.8 s, then turns green or red and the correct answer lights up
+- Dramatic answer reveal: the chosen option glows amber only while the server checks it (no artificial delay), then turns green or red and the correct answer lights up
 - Subtle elapsed-time indicator for the speed bonus (no countdown, there is no time limit)
 - Combo counter, confetti on a perfect round, badge celebrations
 - Optional sound effects and `navigator.vibrate` on mobile, both switchable in settings

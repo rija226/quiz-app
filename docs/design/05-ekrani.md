@@ -11,7 +11,7 @@ Zajedničko za sve ekrane: pozadina `screenBackground()` (plavi reflektor), rub 
 ## 1. Prijava · `/prijava`
 
 Odozgo prema dolje (razmak 28):
-1. Vodoravni logo (riječi 30 px), centriran. Ispod: „Trening za srijedu. Ovaj put nismo zadnji.” (Manrope 600 15, `text.secondary`).
+1. Vodoravni logo (riječi 30 px), centriran. Ispod: „Trening za srijedu. Ovaj put nismo zadnji.” (Barlow 600 15, `text.secondary`).
 2. (Google prijava je izbačena; samo e-pošta i lozinka. Registracija je zaseban ekran `/registracija` s istim poljima.)
 4. Polje „E-pošta” (placeholder „ime@primjer.hr”, `type=email`, `autocomplete=email`).
 5. Polje „Lozinka” (placeholder „Najmanje 8 znakova”) s gumbom oka desno (`aria-label` „Prikaži lozinku” / „Sakrij lozinku”).
@@ -27,7 +27,7 @@ Nakon prijave: ako korisnik nije u ekipi → Pozivni kod; ako nema nadimak → N
 1. `ScreenHeader` s natrag i „Korak 1 od 2”.
 2. Naslov „Upiši pozivni kod”, tekst „Kod ti je poslao netko iz ekipe. Aplikacija je privatna, pa bez koda nema ulaska.”
 3. `CodeInput`, legenda „Kod ekipe (6 znakova)”.
-4. Nakon ispravnog koda: „✓ Kod je ispravan” i kartica „PRONAĐENA EKIPA”: naziv ekipe (Unbounded 800 22), „4 člana · kviz srijedom”, `AvatarStack` članova.
+4. Nakon ispravnog koda: „✓ Kod je ispravan” i kartica „PRONAĐENA EKIPA”: naziv ekipe (Barlow Condensed 800 22), „4 člana · kviz srijedom”, `AvatarStack` članova.
 5. Dno: `Button primary` „Pridruži se ekipi” (onemogućen dok kod nije ispravan) i „Nemaš kod? Svatko iz ekipe ga može kopirati u Postavkama.”
 
 ## 3. Nadimak i avatar · `/dobrodoslica`
@@ -43,8 +43,8 @@ Nakon prijave: ako korisnik nije u ekipi → Pozivni kod; ako nema nadimak → N
 ## 4. Početna · `/`
 
 S `TabBar active="pocetna"`. Razmak 20.
-1. Zaglavlje: mala ikona (36 px) + „Opće neznanje” (Unbounded 700 15) lijevo; moj `Avatar` 40 desno (poveznica na Profil, `aria-label="Moj profil"`).
-2. „Bok, Ćiro!” (Unbounded 800 26) + „Do srijede još 6 dana. Taman za jedan dobar niz.” (broj dana do sljedeće srijede; u srijedu: „Večeras je kviz. Zadnji krug ponavljanja?”).
+1. Zaglavlje: mala ikona (36 px) + „Opće neznanje” (Barlow Condensed 700 15) lijevo; moj `Avatar` 40 desno (poveznica na Profil, `aria-label="Moj profil"`).
+2. „Bok, Ćiro!” (Barlow Condensed 800 26) + „Do srijede još 6 dana. Taman za jedan dobar niz.” (broj dana do sljedeće srijede; u srijedu: „Večeras je kviz. Zadnji krug ponavljanja?”).
 3. Dvije `StatCard`:
    - „DANAS”: broj pitanja za ponoviti (zlatno, 40), „pitanja za ponoviti”, „12 ponavljanja · 6 novih”.
    - „NIZ”: plamen + broj dana (jantarno), „dana zaredom”, 7 kružića dana u tjednu (P U S Č P S N): odrađeni puni jantarni, današnji s jantarnim rubom, budući prazni. `aria-label` opisuje tjedan.
@@ -58,7 +58,7 @@ S `TabBar active="pocetna"`. Razmak 20.
 S `TabBar active="igraj"`.
 1. „Kako želiš igrati?” + „Sva pitanja su s vaših fotografija sa srijede.”
 2. Gumb filtra „Sve kategorije” s padajućom strelicom (otvara popis kategorija s kvačicama).
-3. Pet kartica-poveznica (najmanje 88 px, zaobljenje 20, ikona 48 px u obojanom kvadratu, naslov Unbounded 700 16, opis 13):
+3. Pet kartica-poveznica (najmanje 88 px, zaobljenje 20, ikona 48 px u obojanom kvadratu, naslov Barlow Condensed 700 16, opis 13):
 
 | Način | Opis | Desno | Ruta |
 | --- | --- | --- | --- |
@@ -174,10 +174,10 @@ Koliko je tragova otvoreno pamti poslužitelj (tablica `clue_reveals`); bodovi =
 
 Zlatni snop + plavi reflektor. Razmak 20.
 1. ✕ lijevo, „RUNDA GOTOVA” u sredini (zlatno).
-2. Prsten 128 px (zelena ispuna = postotak točnih) s „16/20” i „točno”; desno „+1 780” (Unbounded 800 34, zlatno, sjaj), „bodova u ovoj rundi”, jedna rečenica o ljestvici („Prešao si Mačku na tjednoj ljestvici.”).
+2. Prsten 128 px (zelena ispuna = postotak točnih) s „16/20” i „točno”; desno „+1 780” (Barlow Condensed 800 34, zlatno, sjaj), „bodova u ovoj rundi”, jedna rečenica o ljestvici („Prešao si Mačku na tjednoj ljestvici.”).
 3. Tri `StatCard`: „×6 najduži niz” (zlatno, munja), „0:11 prosjek po pitanju”, „+180 bonus za brzinu” (plavo).
 4. Ako je osvojen bedž: kartica sa zlatnim rubom, pločica bedža 48 px i „Novi bedž: Brzi prsti” / opis uvjeta. Uz proslavu bedža i konfete.
-5. „Greške (4)”: kartica po grešci: kategorija, pitanje (Manrope 700 15), „✕ Tvoj odgovor: ~~Sydney~~” (crveno precrtano), „✓ Točno: Canberra” (zeleno), objašnjenje + „Izvor”. Prikaži 3, pa „Prikaži još 1”.
+5. „Greške (4)”: kartica po grešci: kategorija, pitanje (Barlow 700 15), „✕ Tvoj odgovor: ~~Sydney~~” (crveno precrtano), „✓ Točno: Canberra” (zeleno), objašnjenje + „Izvor”. Prikaži 3, pa „Prikaži još 1”.
 6. Dno: `Button primary` „Ponovi greške” i `Button secondary` „Natrag na početnu”.
 Kad nema grešaka: umjesto popisa „Bez ijedne greške. Svaka čast.” i konfeti.
 
@@ -194,7 +194,7 @@ Pitanja izazova su miješano ponuđeni i upisani odgovori, s istim otkrivanjem k
 
 ### 10b Završeno · `/izazov/rezultat`
 1. ✕, „IZAZOV ZAVRŠEN · 48. TJEDAN”.
-2. Kartica sa zlatnim rubom: „TVOJ REZULTAT”, „17/20” (Unbounded 800 48, „/20” manje i sivo), „1 930 bodova · 2. mjesto za sada”, desno krug medalje 64 px s brojem mjesta.
+2. Kartica sa zlatnim rubom: „TVOJ REZULTAT”, „17/20” (Barlow Condensed 800 48, „/20” manje i sivo), „1 930 bodova · 2. mjesto za sada”, desno krug medalje 64 px s brojem mjesta.
 3. „Ekipa ovaj tjedan”: `LeaderRow` za sve koji su odigrali (podnaslov „18/20 · ukupno 3:12”), zatim redak za one koji nisu: crtica umjesto mjesta, prigušen avatar, „Još nije odigrao, ima do utorka”, gumb „Podsjeti” (šalje obavijest).
 4. „EKIPA JE PALA OVDJE” (koraljno): pitanje koje je ekipa najviše promašila, „Znao je samo Profa (1 od 4). Točno: Ivan Zajc. Pitanje ide svima u ponavljanje.”
 5. `Button primary` „Pregledaj odgovore”, `Button secondary` „Na ljestvicu”.
@@ -220,7 +220,7 @@ S `TabBar active="tim"`.
 ## 13. Profil i bedževi · `/profil`
 
 S `TabBar active="profil"`, zlatni snop.
-1. Zaglavlje: `Avatar` 80 s prstenom, „Ćiro” (Unbounded 800 26), „Fenjeraši · član od listopada 2026.”, pilula „Niz 5 dana” (plamen); desno `IconButton` zupčanik → Postavke.
+1. Zaglavlje: `Avatar` 80 s prstenom, „Ćiro” (Barlow Condensed 800 26), „Fenjeraši · član od listopada 2026.”, pilula „Niz 5 dana” (plamen); desno `IconButton` zupčanik → Postavke.
 2. Četiri `StatCard` u mreži 2 × 2: „21 450 ukupno bodova” (zlatno), „71 % točnih odgovora” (zeleno), „12 najduži niz (dana)” (jantarno), „1 184 odgovorenih pitanja”.
 3. „Bedževi” + „5 od 8” desno; mreža 3 stupca `Badge`: osvojeni prvi, pa zaključani s napretkom.
 
@@ -231,7 +231,7 @@ S `TabBar active="profil"`, zlatni snop.
    - „Zvuk” / „Zvuk otkrivanja, niza i bedževa” (uključeno)
    - „Vibracija” / „Kratka vibracija kad se otkrije odgovor” (uključeno)
    - „Smanjeno kretanje” / „Bez konfeta i skakanja, prati sustav” (isključeno; zadano prati sistemsku postavku)
-3. „RAČUN I EKIPA”: „Nadimak i avatar” (avatar 36, strelica → ekran 3), „Pozivni kod ekipe” s kodom (Unbounded 800 14, zlatno, razmak slova) i gumbom „Kopiraj” (nakon kopiranja: „Kopirano” 2 s), „Odjava” crveno s ikonom.
+3. „RAČUN I EKIPA”: „Nadimak i avatar” (avatar 36, strelica → ekran 3), „Pozivni kod ekipe” s kodom (Barlow Condensed 800 14, zlatno, razmak slova) i gumbom „Kopiraj” (nakon kopiranja: „Kopirano” 2 s), „Odjava” crveno s ikonom.
 4. Dno: „Opće neznanje · verzija 0.1 · samo za vašu ekipu”.
 Postavke se spremaju odmah, bez gumba Spremi.
 
@@ -242,7 +242,7 @@ Postavke se spremaju odmah, bez gumba Spremi.
 Isti sadržaj i tekstovi, `AppShell` s `Sidebar`. Ekrani igre su bez bočnog izbornika.
 
 ### Početna
-Zaglavlje: „Bok, Ćiro!” (Unbounded 800 36) + rečenica do srijede lijevo; desno pilula s avatarom 40 i nadimkom (→ Profil). Ispod mreža `repeat(auto-fit, minmax(min(100%, 340px), 1fr))`, razmak 24:
+Zaglavlje: „Bok, Ćiro!” (Barlow Condensed 800 36) + rečenica do srijede lijevo; desno pilula s avatarom 40 i nadimkom (→ Profil). Ispod mreža `repeat(auto-fit, minmax(min(100%, 340px), 1fr))`, razmak 24:
 - Lijevi stupac: dvije `StatCard` (Danas, Niz s „Najduži: 12 dana”), hero gumb 80 px, kartica tjednog izazova (tekst lijevo, gumb „Igraj izazov” desno).
 - Desni stupac: „Ovaj tjedan” (svih 5 redaka, „Cijela ljestvica”) i „Tvoja područja” (poveznica „Pokrivenost tima”) u pločama `bg.raised`.
 

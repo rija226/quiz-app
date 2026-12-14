@@ -87,8 +87,8 @@ export const categorySoft = (hex: string, alpha = 0.14) => {
 
 export const fonts = {
   // Varijable postavlja next/font u src/styles/fonts.ts
-  display: "var(--font-display), 'Unbounded', system-ui, sans-serif",
-  body: "var(--font-body), 'Manrope', system-ui, sans-serif",
+  display: "var(--font-display), 'Barlow Condensed', system-ui, sans-serif",
+  body: "var(--font-body), 'Barlow', system-ui, sans-serif",
   mono: "ui-monospace, 'JetBrains Mono', monospace",
 } as const;
 
@@ -160,7 +160,6 @@ export const motion = {
     base: 200,
     slow: 320,
     reveal: 450,
-    lock: 800, // koliko dugo odgovor stoji zaključan prije otkrivanja
     celebrate: 1200,
   },
   easing: {

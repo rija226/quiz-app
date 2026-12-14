@@ -12,7 +12,7 @@ import { CategoryChip } from './CategoryChip';
 import { AnswerOption, ExplanationCard, GameScreen, Hint, Muted, PointsPopup, QuestionText, RevealRow, RoundTopBar, Scrambled, Stage } from './GameParts';
 import { TRUE_FALSE } from '@/lib/game-rules';
 import { textStyle } from '@/styles/mixins';
-import { beamFor, optionState, sleep, trueFalseCorrect, typedHelp, type Phase } from './Round.helpers';
+import { beamFor, optionState, trueFalseCorrect, typedHelp, type Phase } from './Round.helpers';
 import { RoundResult, type Answered } from './RoundResult';
 import { Button, ErrorText, Input, Label } from './ui';
 
@@ -91,6 +91,7 @@ export function Round(props: Props) {
   useEffect(() => {
     let live = true;
     setPhase('loading');
+    setQ(null);
     setResult(null);
     setChosen('');
     setText('');
@@ -122,7 +123,7 @@ export function Round(props: Props) {
     setPhase('locked');
     if (!typed) feedback('lock');
     try {
-      const [r] = await Promise.all([submitAnswer(q.token, given), sleep(typed ? 0 : 800)]);
+      const r = await submitAnswer(q.token, given);
       setResult(r);
       setPhase('revealed');
       feedback(r.correct ? 'correct' : 'wrong');

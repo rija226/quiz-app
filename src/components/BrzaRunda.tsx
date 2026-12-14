@@ -136,6 +136,7 @@ export function BrzaRunda({ ids }: { ids: string[] }) {
     if (step >= ids.length) return setDone(true);
     let live = true;
     setPhase('loading');
+    setQ(null);
     setResult(null);
     setChosen('');
     serveQuestion(ids[step], 'brza', run.token)

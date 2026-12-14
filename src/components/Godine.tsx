@@ -193,6 +193,7 @@ export function Godine({ ids }: { ids: string[] }) {
   useEffect(() => {
     let live = true;
     setPhase('loading');
+    setServed(null);
     setResults([]);
     serveTimeline(boards[board])
       .then((t) => {

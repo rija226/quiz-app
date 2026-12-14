@@ -22,7 +22,7 @@ src/styles/
   theme.ts                  tema za styled-components (izvor istine za sve tokene)
   styled.d.ts               tipovi teme za props.theme
   mixins.ts                 textStyle(), screenBackground(), focusRing, visuallyHidden
-  fonts.ts                  Unbounded + Manrope preko next/font (latin-ext)
+  fonts.ts                  Barlow Condensed + Barlow preko next/font (latin-ext)
   GlobalStyle.ts            osnovni stilovi i smanjeno kretanje
 src/lib/
   styled-registry.tsx       styled-components za App Router (SSR) + ThemeProvider

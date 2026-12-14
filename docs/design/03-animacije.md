@@ -8,7 +8,6 @@ Drama samo kad se otkriva odgovor. Sve ostalo je mirno i brzo. Trajanja i krivul
 | `duration.base` | 200 ms |
 | `duration.slow` | 320 ms |
 | `duration.reveal` | 450 ms |
-| `duration.lock` | 800 ms |
 | `duration.celebrate` | 1200 ms |
 | `easing.standard` | `cubic-bezier(.2,.8,.2,1)` |
 | `easing.pop` | `cubic-bezier(.34,1.56,.64,1)` |
@@ -19,15 +18,15 @@ Drama samo kad se otkriva odgovor. Sve ostalo je mirno i brzo. Trajanja i krivul
 | Vrijeme | Što se događa |
 | --- | --- |
 | 0 ms | Dodir. Odabrani odgovor prelazi u stanje `locked`, ostali u `disabled` (opacity 0,45). Svi gumbi se onemoguće. |
-| 0 do 800 ms | Jantarni rub i sjaj (`glow.locked`), dva meka pulsa sjaja. Lokot i tekst „Zaključano”. Reflektor ekrana postaje jantaran. Ispod odgovora: „Zaključano. Otkrivamo…” |
-| 800 ms | Odabrani prelazi u `correct` (kvačica) ili `wrong` (križić) za 200 ms, `easing.standard`. Zvuk i kratka vibracija ako su uključeni. |
+| dok server odgovara | Jantarni rub i sjaj (`glow.locked`). Lokot i tekst „Zaključano”. Reflektor ekrana postaje jantaran. Ispod odgovora: „Zaključano. Otkrivamo…” |
+| odgovor servera | Odabrani prelazi u `correct` (kvačica) ili `wrong` (križić) za 200 ms, `easing.standard`. Zvuk i kratka vibracija ako su uključeni. |
 | 1000 ms | Ako je netočno, točan odgovor prelazi u `correct` i zasvijetli (450 ms). |
 | 1000 ms | Ako je točno: skočni bodovi „+120” iznad odabranog odgovora, niz raste. |
 | 1250 ms | Kartica s objašnjenjem i izvorom klizne odozdo (320 ms), pa gumb „Sljedeće pitanje”. |
 
-Odgovor se zaključava prvim dodirom; nema potvrde ni poništavanja. Rezultat se šalje na server odmah pri dodiru, a 800 ms je samo prikaz.
+Odgovor se zaključava prvim dodirom; nema potvrde ni poništavanja. Rezultat se šalje na server odmah pri dodiru i otkriva čim stigne, bez umjetnog čekanja (vremena gore su okvirna).
 
-**Smanjeno kretanje:** jantarni rub bez pulsa, isto vrijeme od 800 ms, zatim promjena boje i ikone pretapanjem od 150 ms, bez skaliranja. Objašnjenje se pojavi pretapanjem, bez klizanja.
+**Smanjeno kretanje:** jantarni rub bez pulsa, zatim promjena boje i ikone pretapanjem od 150 ms, bez skaliranja. Objašnjenje se pojavi pretapanjem, bez klizanja.
 
 ## 2. Okretanje kartice
 
@@ -80,4 +79,4 @@ Ovise o Postavkama (oba uključena po zadanom). Zvukovi: otkrivanje točnog, otk
 1. Sistemska postavka `prefers-reduced-motion: reduce`.
 2. Prekidač „Smanjeno kretanje” u Postavkama (postavlja `html[data-reduced-motion="true"]`).
 
-Logika i vremena (800 ms zaključavanja) ostaju ista; nestaju samo pokret, skaliranje, rotacija i konfeti. Za to služi hook `useReducedMotion()` koji čita oba izvora.
+Logika i vremena ostaju ista; nestaju samo pokret, skaliranje, rotacija i konfeti. Za to služi hook `useReducedMotion()` koji čita oba izvora.

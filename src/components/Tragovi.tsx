@@ -91,6 +91,7 @@ export function Tragovi({ ids }: { ids: string[] }) {
   useEffect(() => {
     let live = true;
     setPhase('loading');
+    setQ(null);
     setResult(null);
     setText('');
     setQuestion(undefined);

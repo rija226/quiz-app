@@ -190,6 +190,7 @@ export function Parovi({ ids }: { ids: string[] }) {
   useEffect(() => {
     let live = true;
     setPhase('loading');
+    setServed(null);
     setPairs({});
     setResults([]);
     serveBoard(boards[board])

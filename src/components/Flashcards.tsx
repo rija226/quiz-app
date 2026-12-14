@@ -78,6 +78,7 @@ export function Flashcards({ ids }: { ids: string[] }) {
   useEffect(() => {
     let live = true;
     setPhase('loading');
+    setQ(null);
     setBack(null);
     serveQuestion(ids[index], 'kartice')
       .then((s) => {

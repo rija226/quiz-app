@@ -84,6 +84,7 @@ export function Procjena({ ids }: { ids: string[] }) {
   useEffect(() => {
     let live = true;
     setPhase('loading');
+    setQ(null);
     setResult(null);
     serveQuestion(ids[step], 'procjena')
       .then((served) => {
