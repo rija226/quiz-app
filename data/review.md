@@ -2,6 +2,29 @@
 
 Items that need a human check. Newest quiz night first.
 
+## 2026-11-30 – UKP Opći kviz 2026 – Vol. 23
+
+### Needs review (not synced until fixed)
+
+- **p-2026-11-30-r3-gs1** (Glazbeni set, Nastavi stihove, `raw/photos/2026-11-30/IMG-20261130-WA0015.jpg`): "Nikad nisam bio tako plav, Toše, , imaš kroše" → "Toše, imaš kroše". The duet (Tony Cetinski & Toše Proeski, "Lagala nas mala") is confirmed, the lyric line is not (no lyrics page could be fetched). The slide text has a double comma; it is kept verbatim.
+- **p-2026-11-30-r2-pt2b** (Postolar Tripper B, `IMG-20261130-WA0038.jpg`): official answer "Ruski zgib" for "muscle-up / apsolutni zgib". No fetched source uses the name "ruski zgib" for the muscle-up, and the name may refer to a different exercise. The official answer is kept unchanged.
+- **p-2026-11-30-r3-proc** (Procjena, 0 points, `IMG-20261130-WA0039.jpg`): official answer 2839 deputies "as of 6 November 2026". This number changes during a term, and no fetched source gives 2839 (sources give about 2977 elected in 2023).
+
+### Notes on verified items
+
+- **p-2026-11-30-r3-aso2** (NBC): the claim that the six feathers stand for six divisions is not confirmed; the logo with six feathers and the answer are.
+- **p-2026-11-30-r1-abc4** (Apolon): the options were pictures, so it is stored as a text question.
+- **p-2026-11-30-r2-pt1c**, **pt2c** (Postolar Tripper C): the clue was a video subtitle, partly covered; the readable part is the question text.
+- **g-2026-11-30-blitzkrieg**: the hint "Svi odgovori počinju slovom I." is derived from the six answers; the hint slide was not photographed.
+- **p-2026-11-30-r3-prem** (Winston Churchill): the scrambled letters were not visible; the app scrambles the answer itself. The Pickhardt prescription story is not confirmed and was dropped.
+
+### Skipped (not usable as text questions)
+
+- Audio: Glazbeni set "Prepoznaj izvođača" (Cardi B – Bodak Yellow WA0017, Sinéad O'Connor – Nothing Compares 2 U WA0048), Double trouble part B (Thirty Seconds to Mars, Električni orgazam, Darko Rundek), Postolar Tripper A (Ruslana, American Idiot).
+- Video: Postolar Tripper 1B (American Beauty).
+- Images: Tema dana "Prepoznajte umjetnika po njegovom djelu" (Dan Brown, F. Scott Fitzgerald, Bartholdi, Meštrović; WA0029, WA0030).
+- Not photographed: Četverac na pariće 1–12 and Slikovni ABC 1–3 (only the answer summary WA0042, used for cross-checking).
+
 ## 2026-11-25 – UKP Opći kviz 2026 – Vol. 22
 
 ### Needs review (not synced until fixed)

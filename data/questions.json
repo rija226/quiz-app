@@ -328,6 +328,92 @@
       "type": "blitzkrieg",
       "round": "3. krug – Pojmovni blitzkrieg",
       "title": "Pojmovni blitzkrieg"
+    },
+    {
+      "id": "g-2026-11-30-pikado1",
+      "type": "pikado",
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "2. krug – Pikado",
+      "title": "Pikado 1: lako 0,5 · srednje 1 · teško 2 boda (po izboru)"
+    },
+    {
+      "id": "g-2026-11-30-pikado2",
+      "type": "pikado",
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "2. krug – Pikado",
+      "title": "Pikado 2: lako 0,5 · srednje 1 · teško 2 boda (po izboru)"
+    },
+    {
+      "id": "g-2026-11-30-pikado3",
+      "type": "pikado",
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "2. krug – Pikado",
+      "title": "Pikado 3: lako 0,5 · srednje 1 · teško 2 boda (po izboru)"
+    },
+    {
+      "id": "g-2026-11-30-poveznica",
+      "type": "poveznica",
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "2. krug – Poveznica",
+      "title": "Poveznica",
+      "solution": "Svi odgovori počinju s „Bru”",
+      "acceptedSolutions": [
+        "Bru",
+        "Počinju s Bru",
+        "Počinju sa slogom Bru",
+        "Bru-"
+      ],
+      "explanation": "Bruno, brutalizam, bruschetta, Brüno i Brunej.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Giordano_Bruno",
+          "title": "Giordano Bruno – Wikipedia"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Brutalist_architecture",
+          "title": "Brutalist architecture – Wikipedia"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Bruschetta",
+          "title": "Bruschetta – Wikipedia"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Br%C3%BCno",
+          "title": "Brüno – Wikipedia"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Brunei",
+          "title": "Brunei – Wikipedia"
+        }
+      ]
+    },
+    {
+      "id": "g-2026-11-30-asocijacija",
+      "type": "asocijacija",
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "3. krug – Asocijacija",
+      "title": "Asocijacija (4 × 1 + veza 2)",
+      "points": 2,
+      "solution": "The Office",
+      "acceptedSolutions": [
+        "The Office",
+        "Office"
+      ],
+      "explanation": "Serija ima britansku i američku verziju; američku je emitirao NBC, šef je Michael Scott, a radnja se odvija u tvrtki za papir Dunder Mifflin u Scrantonu.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/The_Office_(American_TV_series)",
+          "title": "The Office (American TV series) – Wikipedia"
+        }
+      ]
+    },
+    {
+      "id": "g-2026-11-30-blitzkrieg",
+      "type": "blitzkrieg",
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "3. krug – Pojmovni blitzkrieg",
+      "title": "Pojmovni blitzkrieg",
+      "hint": "Svi odgovori počinju slovom I."
     }
   ],
   "questions": [
@@ -13223,6 +13309,1801 @@
           }
         ],
         "checkedAt": "2026-11-27"
+      }
+    },
+    {
+      "id": "p-2026-11-30-r1-dt1a",
+      "origin": "photo",
+      "photo": "raw/photos/2026-11-30/IMG-20261130-WA0045.jpg",
+      "seenOn": [
+        "2026-11-30"
+      ],
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "1. krug – Double trouble",
+      "format": "single",
+      "points": 1,
+      "category": "Glazba",
+      "tags": [
+        "instrumenti",
+        "UNESCO",
+        "Njemačka"
+      ],
+      "question": "Za koji je instrument 2017. UNESCO priznao njemačku tradiciju izrade i glazbe kao nematerijalnu kulturnu baštinu čovječanstva?",
+      "answer": "Orgulje",
+      "acceptedAnswers": [
+        "Orgulje",
+        "Orgulja",
+        "Organ",
+        "Pipe organ",
+        "Crkvene orgulje"
+      ],
+      "answerType": "text",
+      "shortPrompt": "Njemačka baština UNESCO 2017.",
+      "distractors": [
+        "Harfa",
+        "Violina",
+        "Harmonika"
+      ],
+      "explanation": "„Organ craftsmanship and music” upisani su 2017. na UNESCO-ov Reprezentativni popis nematerijalne kulturne baštine čovječanstva.",
+      "difficulty": 2,
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://ich.unesco.org/en/RL/organ-craftsmanship-and-music-01277",
+            "title": "Organ craftsmanship and music – UNESCO Intangible Cultural Heritage"
+          }
+        ],
+        "checkedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "p-2026-11-30-r1-dt2a",
+      "origin": "photo",
+      "photo": "raw/photos/2026-11-30/IMG-20261130-WA0047.jpg",
+      "seenOn": [
+        "2026-11-30"
+      ],
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "1. krug – Double trouble",
+      "format": "single",
+      "points": 1,
+      "category": "Film i TV",
+      "tags": [
+        "serije",
+        "Vikinzi"
+      ],
+      "question": "U seriji Vikinzi, koju je zemlju otkrio Floki i potom poveo ondje ljude da započnu novi život?",
+      "answer": "Island",
+      "acceptedAnswers": [
+        "Island",
+        "Iceland"
+      ],
+      "answerType": "place",
+      "distractors": [
+        "Grenland",
+        "Engleska",
+        "Farski otoci"
+      ],
+      "explanation": "U seriji Vikinzi Floki vodi ekspediciju na Island kako bi ondje osnovao koloniju; lik je nadahnut stvarnim Hrafna-Flókijem.",
+      "difficulty": 1,
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Vikings_(2013_TV_series)",
+            "title": "Vikings (TV series) – Wikipedia"
+          }
+        ],
+        "checkedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "p-2026-11-30-r1-dt3a",
+      "origin": "photo",
+      "photo": "raw/photos/2026-11-30/IMG-20261130-WA0043.jpg",
+      "seenOn": [
+        "2026-11-30"
+      ],
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "1. krug – Double trouble",
+      "format": "single",
+      "points": 1,
+      "category": "Povijest",
+      "tags": [
+        "17. stoljeće",
+        "ratovi",
+        "Europa"
+      ],
+      "question": "Koji rat iz 17. stoljeća možemo podijeliti u četiri faze: češka pobuna, danska intervencija, švedska intervencija i francuska intervencija?",
+      "answer": "Tridesetogodišnji rat",
+      "acceptedAnswers": [
+        "Tridesetogodišnji rat",
+        "Tridesetogodisnji rat",
+        "Thirty Years' War",
+        "Thirty Years War",
+        "30-godišnji rat"
+      ],
+      "answerType": "text",
+      "shortPrompt": "Češka pobuna 1618.",
+      "distractors": [
+        "Stogodišnji rat",
+        "Osamdesetogodišnji rat",
+        "Sedmogodišnji rat"
+      ],
+      "explanation": "Rat je trajao od 1618. do 1648.; dansku intervenciju (1625.–1629.) slijedio je švedski upad (1630.–1635.), a završio je Vestfalskim mirom.",
+      "difficulty": 1,
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Thirty_Years%27_War",
+            "title": "Thirty Years' War – Wikipedia"
+          }
+        ],
+        "checkedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "p-2026-11-30-r1-abc4",
+      "origin": "photo",
+      "photo": "raw/photos/2026-11-30/IMG-20261130-WA0049.jpg",
+      "seenOn": [
+        "2026-11-30"
+      ],
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "1. krug – Slikovni ABC",
+      "format": "single",
+      "points": 1,
+      "category": "Književnost",
+      "tags": [
+        "Ilijada",
+        "grčka mitologija"
+      ],
+      "question": "Koji bog na početku Ilijade pošalje strijele koje nose kugu na grčke tabore za vrijeme Trojanskog rata, zato što je Agamemnon uvrijedio jednog od njegovih svećenika?",
+      "answer": "Apolon",
+      "acceptedAnswers": [
+        "Apolon",
+        "Apollo",
+        "Febo",
+        "Phoebus"
+      ],
+      "answerType": "person",
+      "distractors": [
+        "Zeus",
+        "Ares",
+        "Posejdon"
+      ],
+      "explanation": "Agamemnon je odbio otkupninu Apolonova svećenika Hrisa za kćer Hriseidu, pa je Apolon na Ahejce poslao kugu; iz te svađe rađa se Ahilejeva srdžba.",
+      "difficulty": 2,
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Iliad",
+            "title": "Iliad – Wikipedia"
+          }
+        ],
+        "checkedAt": "2026-12-09",
+        "note": "Na slajdu su ponuđene tri slike bogova (A, B, C); kao tekstualno pitanje spremljeno bez slikovnih opcija."
+      }
+    },
+    {
+      "id": "p-2026-11-30-r2-pk1a",
+      "origin": "photo",
+      "photo": "raw/photos/2026-11-30/IMG-20261130-WA0036.jpg",
+      "seenOn": [
+        "2026-11-30"
+      ],
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "2. krug – Pikado (lako)",
+      "format": "single",
+      "points": 0.5,
+      "groupId": "g-2026-11-30-pikado1",
+      "category": "Glazba",
+      "tags": [
+        "opera",
+        "tenori"
+      ],
+      "question": "Tko nedostaje Plácidu Domingu i Joséu Carrerasu kako bismo upotpunili poznati sastav Tri tenora?",
+      "answer": "Luciano Pavarotti",
+      "acceptedAnswers": [
+        "Luciano Pavarotti",
+        "Pavarotti"
+      ],
+      "answerType": "person",
+      "distractors": [
+        "Andrea Bocelli",
+        "Enrico Caruso",
+        "Roberto Alagna"
+      ],
+      "explanation": "Tri tenora (Pavarotti, Domingo i Carreras) nastupala su zajedno od 1990. do 2003.; suradnju su započeli koncertom u rimskim Karakalinim termama.",
+      "difficulty": 1,
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/The_Three_Tenors",
+            "title": "The Three Tenors – Wikipedia"
+          }
+        ],
+        "checkedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "p-2026-11-30-r2-pk1b",
+      "origin": "photo",
+      "photo": "raw/photos/2026-11-30/IMG-20261130-WA0036.jpg",
+      "seenOn": [
+        "2026-11-30"
+      ],
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "2. krug – Pikado (srednje)",
+      "format": "single",
+      "points": 1,
+      "groupId": "g-2026-11-30-pikado1",
+      "category": "Povijest",
+      "tags": [
+        "rimsko pravo",
+        "antika"
+      ],
+      "question": "Od koliko se ploča sastojao Lex Duodecim Tabularum, zakonik koji predstavlja prvu i najvažniju kodifikaciju rimskog građanskog prava?",
+      "answer": "12",
+      "acceptedAnswers": [
+        "12",
+        "dvanaest",
+        "XII"
+      ],
+      "answerType": "number",
+      "numericValue": 12,
+      "shortPrompt": "Ploče rimskog zakonika",
+      "distractors": [
+        "10",
+        "7",
+        "15"
+      ],
+      "explanation": "Zakon dvanaest ploča (Lex Duodecim Tabularum) temelj je rimskog prava.",
+      "difficulty": 1,
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Twelve_Tables",
+            "title": "Twelve Tables – Wikipedia"
+          }
+        ],
+        "checkedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "p-2026-11-30-r2-pk1c",
+      "origin": "photo",
+      "photo": "raw/photos/2026-11-30/IMG-20261130-WA0036.jpg",
+      "seenOn": [
+        "2026-11-30"
+      ],
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "2. krug – Pikado (teško)",
+      "format": "single",
+      "points": 2,
+      "groupId": "g-2026-11-30-pikado1",
+      "category": "Opće znanje",
+      "tags": [
+        "Jugoslavija",
+        "cigarete",
+        "film"
+      ],
+      "question": "Koji je broj u nazivu imao prvi brend cigareta s filtrom koji se pojavio u Jugoslaviji, specifičan po tome što je bio zapakiran naopačke? Isti se broj nalazi u imenu akcijskog trilera iz 1992., s Wesleyjem Snipesom u glavnoj ulozi.",
+      "answer": "57",
+      "acceptedAnswers": [
+        "57",
+        "pedeset sedam",
+        "pedesetsedam"
+      ],
+      "answerType": "number",
+      "numericValue": 57,
+      "distractors": [
+        "55",
+        "75",
+        "45"
+      ],
+      "explanation": "Filter 57 iz Tobačne Ljubljane predstavljen je 1957. kao prva cigareta s filtrom u Jugoslaviji, a film je „Passenger 57” (1992.).",
+      "difficulty": 3,
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Filter_57",
+            "title": "Filter 57 – Wikipedia"
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Passenger_57",
+            "title": "Passenger 57 – Wikipedia"
+          }
+        ],
+        "checkedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "p-2026-11-30-r2-pk2a",
+      "origin": "photo",
+      "photo": "raw/photos/2026-11-30/IMG-20261130-WA0032.jpg",
+      "seenOn": [
+        "2026-11-30"
+      ],
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "2. krug – Pikado (lako)",
+      "format": "single",
+      "points": 0.5,
+      "groupId": "g-2026-11-30-pikado2",
+      "category": "Film i TV",
+      "tags": [
+        "streaming",
+        "HBO"
+      ],
+      "question": "Koji se streaming servis od 2023. do 2025. nazivao samo Max, da bi potom vratio svoje puno ime?",
+      "answer": "HBO Max",
+      "acceptedAnswers": [
+        "HBO Max",
+        "HBOMax"
+      ],
+      "answerType": "text",
+      "distractors": [
+        "Paramount+",
+        "Peacock",
+        "Disney+"
+      ],
+      "explanation": "Servis je od 2023. do 2025. nosio ime Max, a logo s imenom HBO Max ponovno koristi od 9. srpnja 2025.",
+      "difficulty": 1,
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/HBO_Max",
+            "title": "HBO Max – Wikipedia"
+          }
+        ],
+        "checkedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "p-2026-11-30-r2-pk2b",
+      "origin": "photo",
+      "photo": "raw/photos/2026-11-30/IMG-20261130-WA0032.jpg",
+      "seenOn": [
+        "2026-11-30"
+      ],
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "2. krug – Pikado (srednje)",
+      "format": "single",
+      "points": 1,
+      "groupId": "g-2026-11-30-pikado2",
+      "category": "Sport",
+      "tags": [
+        "Formula 1",
+        "Brazil",
+        "staze"
+      ],
+      "question": "Iako joj je službeno ime José Carlos Pace, staza Velike nagrade Brazila u F1 često se naziva po kvartu u São Paulu u kojem se i nalazi. Kojem?",
+      "answer": "Interlagos",
+      "acceptedAnswers": [
+        "Interlagos"
+      ],
+      "answerType": "place",
+      "distractors": [
+        "Jacarepaguá",
+        "Copacabana",
+        "Morumbi"
+      ],
+      "explanation": "Autodromo José Carlos Pace u São Paulu nosi ime brazilskog vozača Carlosa Pacea, a svi ga zovu Interlagos.",
+      "difficulty": 2,
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Interlagos_Circuit",
+            "title": "Interlagos Circuit – Wikipedia"
+          }
+        ],
+        "checkedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "p-2026-11-30-r2-pk2c",
+      "origin": "photo",
+      "photo": "raw/photos/2026-11-30/IMG-20261130-WA0032.jpg",
+      "seenOn": [
+        "2026-11-30"
+      ],
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "2. krug – Pikado (teško)",
+      "format": "single",
+      "points": 2,
+      "groupId": "g-2026-11-30-pikado2",
+      "category": "Glazba",
+      "tags": [
+        "disco",
+        "producenti"
+      ],
+      "question": "Kako se zove talijanski producent, autor brojnih hitova 70-ih i 80-ih, poznat po suradnji s glazbenicima poput Donne Summer, Irene Care, Philipa Oakeyja i Freddieja Mercuryja? „What a Feeling” i „Hot Stuff” samo su neka od njegovih djela, a jedan od njegovih laskavijih nadimaka je „Otac diska”.",
+      "answer": "Giorgio Moroder",
+      "acceptedAnswers": [
+        "Giorgio Moroder",
+        "Moroder"
+      ],
+      "answerType": "person",
+      "distractors": [
+        "Ennio Morricone",
+        "Pete Bellotte",
+        "Nile Rodgers"
+      ],
+      "explanation": "Moroder je za „Flashdance... What a Feeling” 1983. dobio Oscara, a s Philom Oakeyjem napisao je „Together in Electric Dreams”.",
+      "difficulty": 3,
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Giorgio_Moroder",
+            "title": "Giorgio Moroder – Wikipedia"
+          }
+        ],
+        "checkedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "p-2026-11-30-r2-pk3a",
+      "origin": "photo",
+      "photo": "raw/photos/2026-11-30/IMG-20261130-WA0031.jpg",
+      "seenOn": [
+        "2026-11-30"
+      ],
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "2. krug – Pikado (lako)",
+      "format": "single",
+      "points": 0.5,
+      "groupId": "g-2026-11-30-pikado3",
+      "category": "Geografija",
+      "tags": [
+        "države",
+        "Oceanija"
+      ],
+      "question": "Koja je površinom najmanja suverena država čije ime na hrvatskom počinje na slovo F? Četiri slova.",
+      "answer": "Fidži",
+      "acceptedAnswers": [
+        "Fidži",
+        "Fidzi",
+        "Fiji"
+      ],
+      "answerType": "place",
+      "distractors": [
+        "Finska",
+        "Filipini",
+        "Francuska"
+      ],
+      "explanation": "Fidži ima 18.274 km², a ostale države na F (Filipini, Finska, Francuska) imaju po nekoliko stotina tisuća km².",
+      "difficulty": 1,
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Fiji",
+            "title": "Fiji – Wikipedia"
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Finland",
+            "title": "Finland – Wikipedia"
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Philippines",
+            "title": "Philippines – Wikipedia"
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/France",
+            "title": "France – Wikipedia"
+          }
+        ],
+        "checkedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "p-2026-11-30-r2-pk3b",
+      "origin": "photo",
+      "photo": "raw/photos/2026-11-30/IMG-20261130-WA0031.jpg",
+      "seenOn": [
+        "2026-11-30"
+      ],
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "2. krug – Pikado (srednje)",
+      "format": "single",
+      "points": 1,
+      "groupId": "g-2026-11-30-pikado3",
+      "category": "Znanost",
+      "tags": [
+        "astronomija",
+        "nagrade"
+      ],
+      "question": "U kojem se području znanosti od 1898. godine dodjeljuje Bruceova nagrada? Neki od dobitnika su Otto Struve, Vera C. Rubin i Edwin P. Hubble.",
+      "answer": "Astronomija",
+      "acceptedAnswers": [
+        "Astronomija",
+        "Astronomy",
+        "Astrofizika"
+      ],
+      "answerType": "text",
+      "distractors": [
+        "Fizika čestica",
+        "Kemija",
+        "Geologija"
+      ],
+      "explanation": "Bruceovu zlatnu medalju od 1898. dodjeljuje Astronomsko društvo Pacifika (Astronomical Society of the Pacific).",
+      "difficulty": 2,
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Bruce_Medal",
+            "title": "Bruce Medal – Wikipedia"
+          }
+        ],
+        "checkedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "p-2026-11-30-r2-pk3c",
+      "origin": "photo",
+      "photo": "raw/photos/2026-11-30/IMG-20261130-WA0031.jpg",
+      "seenOn": [
+        "2026-11-30"
+      ],
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "2. krug – Pikado (teško)",
+      "format": "single",
+      "points": 2,
+      "groupId": "g-2026-11-30-pikado3",
+      "category": "Opće znanje",
+      "tags": [
+        "vozila",
+        "zrakoplovstvo",
+        "pojmovi"
+      ],
+      "question": "Koja riječ označava i vozilo koje se kreće i po kopnu i po vodi, kao i letjelicu koja može uzlijetati i slijetati i na kopno i na vodu?",
+      "answer": "Amfibija",
+      "acceptedAnswers": [
+        "Amfibija",
+        "Amfibije",
+        "Amphibian"
+      ],
+      "answerType": "text",
+      "distractors": [
+        "Hidroavion",
+        "Hovercraft",
+        "Lebdjelica"
+      ],
+      "explanation": "Naziv dolazi od grčke riječi za „dvoživ”, onaj koji živi i u vodi i na kopnu.",
+      "difficulty": 2,
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://www.enciklopedija.hr/clanak/amfibija",
+            "title": "amfibija – Hrvatska enciklopedija"
+          }
+        ],
+        "checkedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "p-2026-11-30-r2-pov1",
+      "origin": "photo",
+      "photo": "raw/photos/2026-11-30/IMG-20261130-WA0026.jpg",
+      "seenOn": [
+        "2026-11-30"
+      ],
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "2. krug – Poveznica",
+      "format": "single",
+      "points": 1,
+      "groupId": "g-2026-11-30-poveznica",
+      "category": "Povijest",
+      "tags": [
+        "filozofija",
+        "inkvizicija",
+        "Rim"
+      ],
+      "question": "Koji je talijanski filozof i pjesnik bio spaljen na trgu Campo de' Fiori 1600. godine, pod optužbom da je heretik?",
+      "answer": "Giordano Bruno",
+      "acceptedAnswers": [
+        "Giordano Bruno",
+        "Bruno",
+        "Filippo Bruno",
+        "Đordano Bruno"
+      ],
+      "answerType": "person",
+      "distractors": [
+        "Galileo Galilei",
+        "Tommaso Campanella",
+        "Girolamo Savonarola"
+      ],
+      "explanation": "Kad su mu pročitali presudu, Bruno je navodno rekao: „Možda vi s većim strahom izričete ovu presudu nego što je ja primam.” Na mjestu lomače stoji njegov kip, rad Ettorea Ferrarija.",
+      "difficulty": 2,
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Giordano_Bruno",
+            "title": "Giordano Bruno – Wikipedia"
+          }
+        ],
+        "checkedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "p-2026-11-30-r2-pov2",
+      "origin": "photo",
+      "photo": "raw/photos/2026-11-30/IMG-20261130-WA0024.jpg",
+      "seenOn": [
+        "2026-11-30"
+      ],
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "2. krug – Poveznica",
+      "format": "single",
+      "points": 1,
+      "groupId": "g-2026-11-30-poveznica",
+      "category": "Umjetnost",
+      "tags": [
+        "arhitektura",
+        "beton",
+        "modernizam"
+      ],
+      "question": "Koji je arhitektonski stil, nastao sredinom 20. stoljeća iz modernističkog pokreta, posebice pod utjecajem Le Corbusiera, Miesa van der Rohea i Alvara Aalta, prepoznatljiv po uporabi masivnih i ekspresivnih betonskih struktura?",
+      "answer": "Brutalizam",
+      "acceptedAnswers": [
+        "Brutalizam",
+        "Brutalistički",
+        "Brutalistički stil",
+        "Brutalistička arhitektura",
+        "Novi brutalizam",
+        "Brutalism"
+      ],
+      "answerType": "text",
+      "distractors": [
+        "Dekonstruktivizam",
+        "Bauhaus",
+        "Postmodernizam"
+      ],
+      "explanation": "Brutalizam koristi neobrađeni beton ili opeku i uglate geometrijske oblike; primjer je londonski Royal National Theatre.",
+      "difficulty": 1,
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Brutalist_architecture",
+            "title": "Brutalist architecture – Wikipedia"
+          }
+        ],
+        "checkedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "p-2026-11-30-r2-pov3",
+      "origin": "photo",
+      "photo": "raw/photos/2026-11-30/IMG-20261130-WA0022.jpg",
+      "seenOn": [
+        "2026-11-30"
+      ],
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "2. krug – Poveznica",
+      "format": "single",
+      "points": 1,
+      "groupId": "g-2026-11-30-poveznica",
+      "category": "Hrana i piće",
+      "tags": [
+        "talijanska kuhinja",
+        "predjela"
+      ],
+      "question": "Koje je ime tradicionalnog talijanskog predjela od prepečenog kruha začinjenog češnjakom, maslinovim uljem i solju, često obogaćenog rajčicama, povrćem, grahom, suhomesnatim proizvodima ili sirom, a potječe od glagola koji znači „peći na žaru” ili „prepeći”?",
+      "answer": "Bruschetta",
+      "acceptedAnswers": [
+        "Bruschetta",
+        "Brusketa",
+        "Bruschette",
+        "Brusketi",
+        "Bruskete"
+      ],
+      "answerType": "text",
+      "distractors": [
+        "Crostini",
+        "Focaccia",
+        "Panzanella"
+      ],
+      "explanation": "Ime dolazi od rimskog dijalektalnog glagola „bruscare” (prepeći); u Toskani se najjednostavnija verzija zove fettunta.",
+      "difficulty": 1,
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Bruschetta",
+            "title": "Bruschetta – Wikipedia"
+          }
+        ],
+        "checkedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "p-2026-11-30-r2-pov4",
+      "origin": "photo",
+      "photo": "raw/photos/2026-11-30/IMG-20261130-WA0021.jpg",
+      "seenOn": [
+        "2026-11-30"
+      ],
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "2. krug – Poveznica",
+      "format": "single",
+      "points": 1,
+      "groupId": "g-2026-11-30-poveznica",
+      "category": "Film i TV",
+      "tags": [
+        "komedije",
+        "Sacha Baron Cohen"
+      ],
+      "question": "U kojoj komediji autor i glavni glumac Sacha Baron Cohen putuje svijetom kao austrijski modni novinar i homoseksualac? Njegovo je ime ujedno i naslov filma.",
+      "answer": "Brüno",
+      "acceptedAnswers": [
+        "Brüno",
+        "Bruno",
+        "Brüno Gehard",
+        "Bruno Gehard"
+      ],
+      "answerType": "text",
+      "distractors": [
+        "Borat",
+        "Diktator",
+        "Ali G"
+      ],
+      "explanation": "Na dodjeli MTV Movie Awards 2009. Brüno je na žicama preletio dvoranu i pao ravno na Eminema.",
+      "difficulty": 1,
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Br%C3%BCno",
+            "title": "Brüno – Wikipedia"
+          }
+        ],
+        "checkedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "p-2026-11-30-r2-pov5",
+      "origin": "photo",
+      "photo": "raw/photos/2026-11-30/IMG-20261130-WA0051.jpg",
+      "seenOn": [
+        "2026-11-30"
+      ],
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "2. krug – Poveznica",
+      "format": "single",
+      "points": 1,
+      "groupId": "g-2026-11-30-poveznica",
+      "category": "Geografija",
+      "tags": [
+        "Azija",
+        "monarhije",
+        "Borneo"
+      ],
+      "question": "U kojoj se državi, smještenoj na otoku, na čelu nalazi vladar s titulom sultana, koju kao šef države nosi još samo vladar Omana?",
+      "answer": "Brunej",
+      "acceptedAnswers": [
+        "Brunej",
+        "Bruneju",
+        "Brunei",
+        "Brunej Darussalam",
+        "Brunei Darussalam"
+      ],
+      "answerType": "place",
+      "distractors": [
+        "Malezija",
+        "Katar",
+        "Bahrein"
+      ],
+      "explanation": "Sultanova palača Istana Nurul Iman ima 1788 soba, od toga 257 kupaonica, i najveća je stambena palača na svijetu.",
+      "difficulty": 1,
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Brunei",
+            "title": "Brunei – Wikipedia"
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Istana_Nurul_Iman",
+            "title": "Istana Nurul Iman – Wikipedia"
+          }
+        ],
+        "checkedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "p-2026-11-30-r2-pt1c",
+      "origin": "photo",
+      "photo": "raw/photos/2026-11-30/IMG-20261130-WA0040.jpg",
+      "seenOn": [
+        "2026-11-30"
+      ],
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "2. krug – Postolar Tripper (C – tekst)",
+      "format": "single",
+      "points": 1,
+      "category": "Povijest",
+      "tags": [
+        "SAD",
+        "18. stoljeće",
+        "ratovi"
+      ],
+      "question": "Vojni sukob? Sukob se odnosi na borbu trinaest britanskih kolonija u Sjevernoj Americi za oslobođenje od britanske vlasti.",
+      "answer": "Američki rat za neovisnost",
+      "acceptedAnswers": [
+        "Američki rat za neovisnost",
+        "Rat za neovisnost",
+        "Američka revolucija",
+        "American Revolutionary War",
+        "American War of Independence"
+      ],
+      "answerType": "text",
+      "distractors": [
+        "Američki građanski rat",
+        "Sedmogodišnji rat",
+        "Britansko-američki rat 1812."
+      ],
+      "explanation": "John Adams i Thomas Jefferson umrli su istog dana, 4. srpnja 1826.; Adamsove posljednje riječi bile su „Thomas Jefferson survives”, a nije znao da je Jefferson umro nekoliko sati ranije.",
+      "difficulty": 1,
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/American_Revolutionary_War",
+            "title": "American Revolutionary War – Wikipedia"
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/John_Adams",
+            "title": "John Adams – Wikipedia"
+          }
+        ],
+        "checkedAt": "2026-12-09",
+        "note": "Trag je bio titl u videu; prepisan je čitljivi dio."
+      }
+    },
+    {
+      "id": "p-2026-11-30-r2-pt2b",
+      "origin": "photo",
+      "photo": "raw/photos/2026-11-30/IMG-20261130-WA0038.jpg",
+      "seenOn": [
+        "2026-11-30"
+      ],
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "2. krug – Postolar Tripper (B – video)",
+      "format": "single",
+      "points": 1,
+      "category": "Sport",
+      "tags": [
+        "vježbanje",
+        "kalistenika"
+      ],
+      "question": "Naziv vježbe poznate i kao muscle-up i apsolutni zgib?",
+      "answer": "Ruski zgib",
+      "acceptedAnswers": [
+        "Ruski zgib",
+        "Muscle-up",
+        "Apsolutni zgib"
+      ],
+      "answerType": "text",
+      "distractors": [
+        "Australski zgib",
+        "Dvoručni zgib",
+        "Zgib s pothvatom"
+      ],
+      "explanation": "Muscle-up spaja zgib i propadanje (dip) u jedan pokret iznad šipke ili karika.",
+      "difficulty": 2,
+      "verification": {
+        "status": "needs_review",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Muscle-up",
+            "title": "Muscle-up – Wikipedia"
+          }
+        ],
+        "checkedAt": "2026-12-09",
+        "note": "Nijedan pronađeni izvor ne potvrđuje naziv „ruski zgib” za muscle-up; službeni odgovor ostaje nepromijenjen."
+      }
+    },
+    {
+      "id": "p-2026-11-30-r2-pt2c",
+      "origin": "photo",
+      "photo": "raw/photos/2026-11-30/IMG-20261130-WA0038.jpg",
+      "seenOn": [
+        "2026-11-30"
+      ],
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "2. krug – Postolar Tripper (C – tekst)",
+      "format": "single",
+      "points": 1,
+      "category": "Znanost",
+      "tags": [
+        "biologija",
+        "mikrobiologija"
+      ],
+      "question": "Pojam? Riječ je o metabolički neaktivnim i zaraznim entitetima na granici nežive prirode i živog svijeta.",
+      "answer": "Virusi",
+      "acceptedAnswers": [
+        "Virusi",
+        "Virus",
+        "Viruses"
+      ],
+      "answerType": "text",
+      "distractors": [
+        "Bakterije",
+        "Prioni",
+        "Gljivice"
+      ],
+      "explanation": "Virusi imaju neke, ali ne sve osobine živih bića, pa ih nazivaju „organizmima na rubu života”.",
+      "difficulty": 1,
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Virus",
+            "title": "Virus – Wikipedia"
+          }
+        ],
+        "checkedAt": "2026-12-09",
+        "note": "Trag je bio titl u videu, djelomično zaklonjen; prepisan je čitljivi dio."
+      }
+    },
+    {
+      "id": "p-2026-11-30-r3-gs1",
+      "origin": "photo",
+      "photo": "raw/photos/2026-11-30/IMG-20261130-WA0015.jpg",
+      "seenOn": [
+        "2026-11-30"
+      ],
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "3. krug – Glazbeni set (Nastavi stihove)",
+      "format": "single",
+      "points": 1,
+      "category": "Glazba",
+      "tags": [
+        "Tony Cetinski",
+        "Toše Proeski",
+        "duet"
+      ],
+      "question": "Nastavi stihove! „Nikad nisam bio tako plav, Toše, , imaš kroše”",
+      "answer": "Toše, imaš kroše",
+      "acceptedAnswers": [
+        "Toše, imaš kroše",
+        "Tose imas krose"
+      ],
+      "answerType": "text",
+      "distractors": [
+        "Tony, imaš kroše",
+        "Toše, imaš sve",
+        "Toše, ti si prav"
+      ],
+      "explanation": "Tony Cetinski i Toše Proeski 2004. su osvojili regiju duetom „Lagala nas mala”, koji se našao na oba Proeskijeva albuma iz 2005.",
+      "difficulty": 2,
+      "verification": {
+        "status": "needs_review",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Tony_Cetinski",
+            "title": "Tony Cetinski – Wikipedia"
+          },
+          {
+            "url": "https://www.tportal.hr/showtime/clanak/tony-cetinski-prisjetio-se-neprezaljenog-tose-osjecao-sam-da-vidi-ono-najbolje-u-meni-foto-20260125",
+            "title": "Tony Cetinski prisjetio se neprežaljenog Toše – tportal"
+          }
+        ],
+        "checkedAt": "2026-12-09",
+        "note": "Stih nije potvrđen ni u jednom dohvaćenom izvoru (tekstovi pjesama nisu bili dostupni). Tekst pitanja prepisan je doslovno sa slajda; odgovor je nastavak stiha pa je pitanje slabo prikladno za aplikaciju."
+      }
+    },
+    {
+      "id": "p-2026-11-30-r3-aso1",
+      "origin": "photo",
+      "photo": "raw/photos/2026-11-30/IMG-20261130-WA0016.jpg",
+      "seenOn": [
+        "2026-11-30"
+      ],
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "3. krug – Asocijacija",
+      "format": "single",
+      "points": 1,
+      "groupId": "g-2026-11-30-asocijacija",
+      "category": "Geografija",
+      "tags": [
+        "Karibi",
+        "otoci"
+      ],
+      "question": "U odnosu na države koje imaju kontrolu nad njima, na koja su dva dijela podijeljeni Djevičanski otoci?",
+      "answer": "Američki i britanski",
+      "acceptedAnswers": [
+        "Američki i britanski",
+        "Britanski i američki",
+        "Američke i Britanske Djevičanske otoke",
+        "SAD i Ujedinjeno Kraljevstvo"
+      ],
+      "answerType": "text",
+      "distractors": [
+        "Francuski i nizozemski",
+        "Španjolski i britanski",
+        "Američki i danski"
+      ],
+      "explanation": "Otočje čine Američki Djevičanski otoci (United States Virgin Islands) i Britanski Djevičanski otoci.",
+      "difficulty": 1,
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Virgin_Islands",
+            "title": "Virgin Islands – Wikipedia"
+          }
+        ],
+        "checkedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "p-2026-11-30-r3-aso2",
+      "origin": "photo",
+      "photo": "raw/photos/2026-11-30/IMG-20261130-WA0027.jpg",
+      "seenOn": [
+        "2026-11-30"
+      ],
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "3. krug – Asocijacija",
+      "format": "single",
+      "points": 1,
+      "groupId": "g-2026-11-30-asocijacija",
+      "category": "Film i TV",
+      "tags": [
+        "televizija",
+        "logotipi",
+        "SAD"
+      ],
+      "question": "Koja televizija koristi za svoj logo pauna čijih šest šarenih pera simbolizira njezinih šest glavnih odjeljaka?",
+      "answer": "NBC",
+      "acceptedAnswers": [
+        "NBC",
+        "National Broadcasting Company"
+      ],
+      "answerType": "text",
+      "distractors": [
+        "CBS",
+        "ABC",
+        "Fox"
+      ],
+      "explanation": "NBC je pauna uveo 1956., tada s jedanaest pera, a mreža je zbog njega prozvana „Peacock Network”.",
+      "difficulty": 1,
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/NBC_logos",
+            "title": "NBC logo – Wikipedia"
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/NBC",
+            "title": "NBC – Wikipedia"
+          }
+        ],
+        "checkedAt": "2026-12-09",
+        "note": "Izvori potvrđuju logo pauna sa šest pera; tvrdnja da pera simboliziraju šest odjela nije potvrđena, ali ne utječe na odgovor."
+      }
+    },
+    {
+      "id": "p-2026-11-30-r3-aso3",
+      "origin": "photo",
+      "photo": "raw/photos/2026-11-30/IMG-20261130-WA0025.jpg",
+      "seenOn": [
+        "2026-11-30"
+      ],
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "3. krug – Asocijacija",
+      "format": "single",
+      "points": 1,
+      "groupId": "g-2026-11-30-asocijacija",
+      "category": "Glazba",
+      "tags": [
+        "Wham!",
+        "pop",
+        "Božić"
+      ],
+      "question": "Kako glasi umjetničko prezime pjevača koji je u osamdesetima činio duo s Andrewom Ridgeleyjem, a čijem se najvećem hitu uvijek rado vraćamo u prosincu?",
+      "answer": "Michael",
+      "acceptedAnswers": [
+        "Michael",
+        "George Michael",
+        "Majkl"
+      ],
+      "answerType": "text",
+      "distractors": [
+        "Ridgeley",
+        "Collins",
+        "Le Bon"
+      ],
+      "explanation": "George Michael i Andrew Ridgeley osnovali su Wham! 1981., a „Last Christmas” objavljen je u prosincu 1984.",
+      "difficulty": 1,
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/George_Michael",
+            "title": "George Michael – Wikipedia"
+          }
+        ],
+        "checkedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "p-2026-11-30-r3-aso4",
+      "origin": "photo",
+      "photo": "raw/photos/2026-11-30/IMG-20261130-WA0020.jpg",
+      "seenOn": [
+        "2026-11-30"
+      ],
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "3. krug – Asocijacija",
+      "format": "single",
+      "points": 1,
+      "groupId": "g-2026-11-30-asocijacija",
+      "category": "Opće znanje",
+      "tags": [
+        "biljke",
+        "Egipat",
+        "zagonetke"
+      ],
+      "question": "Oduzmite dva slova hrvatskom imenu ove močvarne biljke, ako znamo da je zbog svoje tadašnje iznimne važnosti bila vrlo popularna u drevnom Egiptu.",
+      "answer": "Papir",
+      "acceptedAnswers": [
+        "Papir"
+      ],
+      "answerType": "text",
+      "distractors": [
+        "Lotos",
+        "Trska",
+        "Rogoz"
+      ],
+      "explanation": "Biljka je papirus (Cyperus papyrus); stari Egipćani od nje su izrađivali jednu od prvih vrsta papira.",
+      "difficulty": 2,
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Cyperus_papyrus",
+            "title": "Cyperus papyrus – Wikipedia"
+          }
+        ],
+        "checkedAt": "2026-12-09",
+        "note": "Na slajdu je i fotografija biljke; pitanje je rješivo i bez nje."
+      }
+    },
+    {
+      "id": "p-2026-11-30-r3-bk1",
+      "origin": "photo",
+      "photo": "raw/photos/2026-11-30/IMG-20261130-WA0033.jpg",
+      "seenOn": [
+        "2026-11-30"
+      ],
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "3. krug – Pojmovni blitzkrieg",
+      "format": "single",
+      "points": 1,
+      "groupId": "g-2026-11-30-blitzkrieg",
+      "category": "Znanost",
+      "tags": [
+        "fizika",
+        "elektrotehnika"
+      ],
+      "question": "Ukupan otpor koji neki strujni krug ili komponenta pruža prolasku izmjenične struje? Označava se slovom Z.",
+      "answer": "Impedancija",
+      "acceptedAnswers": [
+        "Impedancija",
+        "Impedance"
+      ],
+      "answerType": "text",
+      "distractors": [
+        "Induktivitet",
+        "Kapacitet",
+        "Rezistencija"
+      ],
+      "explanation": "Impedancija se mjeri u omima, a obično se označava simbolom Z.",
+      "difficulty": 2,
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Electrical_impedance",
+            "title": "Electrical impedance – Wikipedia"
+          }
+        ],
+        "checkedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "p-2026-11-30-r3-bk2",
+      "origin": "photo",
+      "photo": "raw/photos/2026-11-30/IMG-20261130-WA0033.jpg",
+      "seenOn": [
+        "2026-11-30"
+      ],
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "3. krug – Pojmovni blitzkrieg",
+      "format": "single",
+      "points": 1,
+      "groupId": "g-2026-11-30-blitzkrieg",
+      "category": "Umjetnost",
+      "tags": [
+        "slikarstvo",
+        "Monet",
+        "19. stoljeće"
+      ],
+      "question": "Umjetnički pravac iz druge polovice 19. stoljeća, ime duguje slici Claudea Moneta, izloženoj u Parizu 1874. godine, koju je kritika u početku podrugljivo prozvala „nedovršenom skicom”.",
+      "answer": "Impresionizam",
+      "acceptedAnswers": [
+        "Impresionizam",
+        "Impressionism"
+      ],
+      "answerType": "text",
+      "distractors": [
+        "Ekspresionizam",
+        "Realizam",
+        "Postimpresionizam"
+      ],
+      "explanation": "Ime je dala Monetova slika „Impresija, izlazak sunca”, prikazana na prvoj izložbi impresionista 1874.",
+      "difficulty": 1,
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Impressionism",
+            "title": "Impressionism – Wikipedia"
+          }
+        ],
+        "checkedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "p-2026-11-30-r3-bk3",
+      "origin": "photo",
+      "photo": "raw/photos/2026-11-30/IMG-20261130-WA0033.jpg",
+      "seenOn": [
+        "2026-11-30"
+      ],
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "3. krug – Pojmovni blitzkrieg",
+      "format": "single",
+      "points": 1,
+      "groupId": "g-2026-11-30-blitzkrieg",
+      "category": "Hrana i piće",
+      "tags": [
+        "kokteli",
+        "kava",
+        "Irska"
+      ],
+      "question": "Koji se poznati topli napitak, nastao 1940-ih u zračnoj luci Foynes, priprema od kave, viskija i šećera te poslužuje s hladnim šlagom koji pluta na površini?",
+      "answer": "Irish coffee",
+      "acceptedAnswers": [
+        "Irish coffee",
+        "Irska kava",
+        "Irish kava"
+      ],
+      "answerType": "text",
+      "distractors": [
+        "Bečka kava",
+        "Caffè corretto",
+        "Espresso martini"
+      ],
+      "explanation": "Pripisuje se Joeu Sheridanu, kuharu u terminalu za hidroavione u Foynesu, koji je 1942. ili 1943. putnicima dodao viski u kavu.",
+      "difficulty": 1,
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Irish_coffee",
+            "title": "Irish coffee – Wikipedia"
+          }
+        ],
+        "checkedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "p-2026-11-30-r3-bk4",
+      "origin": "photo",
+      "photo": "raw/photos/2026-11-30/IMG-20261130-WA0028.jpg",
+      "seenOn": [
+        "2026-11-30"
+      ],
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "3. krug – Pojmovni blitzkrieg",
+      "format": "single",
+      "points": 1,
+      "groupId": "g-2026-11-30-blitzkrieg",
+      "category": "Povijest",
+      "tags": [
+        "Drugi svjetski rat",
+        "Japan",
+        "fotografija"
+      ],
+      "question": "Otok iz skupine Vulkanskih otoka, udaljen oko 1200 km od Tokija. U „pop-kulturi” najpoznatiji po fotografiji Joea Rosenthala „Raising the Flag on ____.”",
+      "answer": "Iwo Jima",
+      "acceptedAnswers": [
+        "Iwo Jima",
+        "Ivo Džima",
+        "Iwo Džima",
+        "Iwojima",
+        "Iōjima",
+        "Iwo To"
+      ],
+      "answerType": "place",
+      "distractors": [
+        "Okinawa",
+        "Guadalcanal",
+        "Saipan"
+      ],
+      "explanation": "U bitci za Iwo Jimu i Japan i SAD imali su više od 20 000 žrtava; Rosenthal je snimio drugo podizanje zastave na vrhu Suribachi.",
+      "difficulty": 1,
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Iwo_Jima",
+            "title": "Iwo Jima – Wikipedia"
+          }
+        ],
+        "checkedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "p-2026-11-30-r3-bk5",
+      "origin": "photo",
+      "photo": "raw/photos/2026-11-30/IMG-20261130-WA0028.jpg",
+      "seenOn": [
+        "2026-11-30"
+      ],
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "3. krug – Pojmovni blitzkrieg",
+      "format": "single",
+      "points": 1,
+      "groupId": "g-2026-11-30-blitzkrieg",
+      "category": "Film i TV",
+      "tags": [
+        "kino",
+        "tehnologija",
+        "Kanada"
+      ],
+      "question": "Filmski format i skup standarda kinoprojekcije koje je razvila i nad kojima ima industrijsko vlasništvo istoimena kanadska tvrtka? Ima kapacitete prikazivanja slike daleko veće površine i rezolucije nego konvencionalni filmski sustavi.",
+      "answer": "IMAX",
+      "acceptedAnswers": [
+        "IMAX",
+        "Imaks"
+      ],
+      "answerType": "text",
+      "distractors": [
+        "Dolby Cinema",
+        "Cinerama",
+        "4DX"
+      ],
+      "explanation": "IMAX je razvila kanadska tvrtka IMAX Corporation, koja je nastala iz tvrtke Multiscreen Corporation.",
+      "difficulty": 1,
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/IMAX",
+            "title": "IMAX – Wikipedia"
+          }
+        ],
+        "checkedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "p-2026-11-30-r3-bk6",
+      "origin": "photo",
+      "photo": "raw/photos/2026-11-30/IMG-20261130-WA0028.jpg",
+      "seenOn": [
+        "2026-11-30"
+      ],
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "3. krug – Pojmovni blitzkrieg",
+      "format": "single",
+      "points": 1,
+      "groupId": "g-2026-11-30-blitzkrieg",
+      "category": "Sport",
+      "tags": [
+        "triatlon",
+        "Havaji"
+      ],
+      "question": "Utrka koja je prvi put održana 1978. godine na Havajima. Sastoji se od 3,9 km plivanja, 180,2 km bicikliranja i trkačkog maratona.",
+      "answer": "Ironman",
+      "acceptedAnswers": [
+        "Ironman",
+        "Iron Man",
+        "Ironman triatlon",
+        "Ironman Hawaii"
+      ],
+      "answerType": "text",
+      "distractors": [
+        "Ultramaraton",
+        "Tour de France",
+        "Spartathlon"
+      ],
+      "explanation": "Discipline su preuzete iz tri postojeće havajske utrke: plivanja Waikiki Roughwater, biciklističke utrke oko Oahua i Honolulu maratona.",
+      "difficulty": 1,
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Ironman_World_Championship",
+            "title": "Ironman World Championship – Wikipedia"
+          }
+        ],
+        "checkedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "p-2026-11-30-r3-prem",
+      "origin": "photo",
+      "photo": "raw/photos/2026-11-30/IMG-20261130-WA0035.jpg",
+      "seenOn": [
+        "2026-11-30"
+      ],
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "3. krug – Premetaljka",
+      "format": "anagram",
+      "points": 1,
+      "category": "Povijest",
+      "tags": [
+        "Ujedinjeno Kraljevstvo",
+        "političari"
+      ],
+      "question": "Anagram – tražimo poznatu osobu!",
+      "answer": "Winston Churchill",
+      "acceptedAnswers": [
+        "Winston Churchill",
+        "Churchill",
+        "Vinston Čerčil",
+        "Čerčil"
+      ],
+      "answerType": "person",
+      "distractors": [
+        "Neville Chamberlain",
+        "Clement Attlee",
+        "Anthony Eden"
+      ],
+      "explanation": "Potkraj 1931. Churchilla je u New Yorku, dok je prelazio Petu aveniju, udario automobil.",
+      "difficulty": 1,
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Winston_Churchill",
+            "title": "Winston Churchill – Wikipedia"
+          }
+        ],
+        "checkedAt": "2026-12-09",
+        "note": "Izvorni ispremetani tekst nije vidljiv na fotografiji; aplikacija sama premeće slova odgovora."
+      }
+    },
+    {
+      "id": "p-2026-11-30-r3-proc",
+      "origin": "photo",
+      "photo": "raw/photos/2026-11-30/IMG-20261130-WA0039.jpg",
+      "seenOn": [
+        "2026-11-30"
+      ],
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "3. krug – Procjena",
+      "format": "single",
+      "points": 0,
+      "category": "Opće znanje",
+      "tags": [
+        "Kina",
+        "parlamenti"
+      ],
+      "question": "Koliko zastupnika ima National People's Congress (Državni narodni kongres), odnosno kineski parlament, najveće zakonodavno tijelo na svijetu? Relevantni su trenutačni podaci, posljednji put ažurirani 6. studenoga 2026. godine.",
+      "answer": "2839",
+      "acceptedAnswers": [
+        "2839",
+        "2.839"
+      ],
+      "answerType": "number",
+      "numericValue": 2839,
+      "distractors": [
+        "2980",
+        "3497",
+        "1226"
+      ],
+      "explanation": "Broj zastupnika tijekom mandata pada; u rujnu 2016. zbog kupovine glasova iz Kongresa je izbačeno 45 zastupnika iz pokrajine Liaoning.",
+      "difficulty": 3,
+      "verification": {
+        "status": "needs_review",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/National_People%27s_Congress",
+            "title": "National People's Congress – Wikipedia"
+          }
+        ],
+        "checkedAt": "2026-12-09",
+        "note": "Broj se mijenja tijekom mandata; nijedan dohvaćeni izvor ne navodi 2839 (izvori navode oko 2977 izabranih 2023.). Procjena je za 0 bodova."
+      }
+    },
+    {
+      "id": "p-2026-11-30-r3-od1",
+      "origin": "photo",
+      "photo": "raw/photos/2026-11-30/IMG-20261130-WA0018.jpg",
+      "seenOn": [
+        "2026-11-30"
+      ],
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "3. krug – Odjavna špica",
+      "format": "single",
+      "points": 1,
+      "category": "Povijest",
+      "tags": [
+        "legende",
+        "Engleska",
+        "Coventry"
+      ],
+      "question": "Koja engleska plemkinja je prema legendi projahala gola Coventryjem jer je njezin muž zauzvrat obećao smanjiti porez u gradu?",
+      "answer": "Lady Godiva",
+      "acceptedAnswers": [
+        "Lady Godiva",
+        "Godiva",
+        "Godgifu",
+        "Ledi Godiva"
+      ],
+      "answerType": "person",
+      "distractors": [
+        "Anne Boleyn",
+        "Eleanor Akvitanska",
+        "Lady Jane Grey"
+      ],
+      "explanation": "Muž joj je bio Leofric, a ime „Peeping Tom” za voajera potječe iz kasnijih verzija legende.",
+      "difficulty": 1,
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Lady_Godiva",
+            "title": "Lady Godiva – Wikipedia"
+          }
+        ],
+        "checkedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "p-2026-11-30-r3-od2",
+      "origin": "photo",
+      "photo": "raw/photos/2026-11-30/IMG-20261130-WA0046.jpg",
+      "seenOn": [
+        "2026-11-30"
+      ],
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "3. krug – Odjavna špica",
+      "format": "single",
+      "points": 1,
+      "category": "Film i TV",
+      "tags": [
+        "Simpsoni",
+        "animacija"
+      ],
+      "question": "„D'oh!” (/doʊ/) je poznata fraza koja od 2001. postoji i u Oxford English Dictionary, a pripisuje se – kojemu animiranom liku?",
+      "answer": "Homer Simpson",
+      "acceptedAnswers": [
+        "Homer Simpson",
+        "Homer",
+        "Homeru Simpsonu",
+        "Homeru",
+        "Homer J. Simpson"
+      ],
+      "answerType": "person",
+      "distractors": [
+        "Bart Simpson",
+        "Peter Griffin",
+        "Fred Flintstone"
+      ],
+      "explanation": "U scenarijima se uzvik bilježi kao „annoyed grunt”; Dan Castellaneta nadahnuo se glumcem Jamesom Finlaysonom.",
+      "difficulty": 1,
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/D%27oh!",
+            "title": "D'oh! – Wikipedia"
+          }
+        ],
+        "checkedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "p-2026-11-30-r3-od3",
+      "origin": "photo",
+      "photo": "raw/photos/2026-11-30/IMG-20261130-WA0034.jpg",
+      "seenOn": [
+        "2026-11-30"
+      ],
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "3. krug – Odjavna špica",
+      "format": "single",
+      "points": 1,
+      "category": "Sport",
+      "tags": [
+        "olimpijske igre",
+        "dizanje utega"
+      ],
+      "question": "Snatch i clean and jerk dvije su osnovne discipline u kojem olimpijskom sportu?",
+      "answer": "Dizanje utega",
+      "acceptedAnswers": [
+        "Dizanje utega",
+        "Dizanju utega",
+        "Olimpijsko dizanje utega",
+        "Olimpijskom dizanju utega",
+        "Weightlifting"
+      ],
+      "answerType": "text",
+      "distractors": [
+        "Powerlifting",
+        "Gimnastika",
+        "Bodybuilding"
+      ],
+      "explanation": "Naim Süleymanoğlu, „Džepni Herkul”, bio je visok samo 147 cm, a u Seulu 1988. u izbačaju je podigao 190 kg.",
+      "difficulty": 1,
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Olympic_weightlifting",
+            "title": "Olympic weightlifting – Wikipedia"
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Naim_S%C3%BCleymano%C4%9Flu",
+            "title": "Naim Süleymanoğlu – Wikipedia"
+          }
+        ],
+        "checkedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "p-2026-11-30-r3-od4",
+      "origin": "photo",
+      "photo": "raw/photos/2026-11-30/IMG-20261130-WA0019.jpg",
+      "seenOn": [
+        "2026-11-30"
+      ],
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "3. krug – Odjavna špica",
+      "format": "single",
+      "points": 1,
+      "category": "Opće znanje",
+      "tags": [
+        "udruge",
+        "ovisnost",
+        "SAD"
+      ],
+      "question": "Što su 1935. u Ohiu osnovali Bill Wilson i Bob Smith, ako znamo da okupljaju ljude bez obzira na spol, vjeru ili boju kože, povezuje ih isti problem, a temelje se na 12 koraka i 12 tradicija?",
+      "answer": "Anonimni alkoholičari",
+      "acceptedAnswers": [
+        "Anonimni alkoholičari",
+        "AA",
+        "A.A.",
+        "Anonimne alkoholičare",
+        "Alcoholics Anonymous"
+      ],
+      "answerType": "text",
+      "distractors": [
+        "Anonimni narkomani",
+        "Crveni križ",
+        "Vojska spasa"
+      ],
+      "explanation": "Udruga je osnovana 1935. u Akronu u Ohiju; Bill W. i Dr. Bob njezini su osnivači.",
+      "difficulty": 1,
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Alcoholics_Anonymous",
+            "title": "Alcoholics Anonymous – Wikipedia"
+          }
+        ],
+        "checkedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "p-2026-11-30-r3-od5",
+      "origin": "photo",
+      "photo": "raw/photos/2026-11-30/IMG-20261130-WA0023.jpg",
+      "seenOn": [
+        "2026-11-30"
+      ],
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "3. krug – Odjavna špica",
+      "format": "single",
+      "points": 1,
+      "category": "Umjetnost",
+      "tags": [
+        "slikarstvo",
+        "Picasso"
+      ],
+      "question": "Koji je slikar kroz svoje stvaralaštvo imao ružičasto i plavo razdoblje?",
+      "answer": "Pablo Picasso",
+      "acceptedAnswers": [
+        "Pablo Picasso",
+        "Picasso",
+        "Pablo Ruiz Picasso",
+        "Pikaso"
+      ],
+      "answerType": "person",
+      "distractors": [
+        "Henri Matisse",
+        "Georges Braque",
+        "Joan Miró"
+      ],
+      "explanation": "Plavo razdoblje (1901.–1904.) potaknulo je samoubojstvo Picassova prijatelja Carlesa Casagemasa u jednom pariškom kafiću u veljači 1901.",
+      "difficulty": 1,
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Picasso%27s_Blue_Period",
+            "title": "Picasso's Blue Period – Wikipedia"
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Picasso%27s_Rose_Period",
+            "title": "Picasso's Rose Period – Wikipedia"
+          }
+        ],
+        "checkedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "p-2026-11-30-r3-od6",
+      "origin": "photo",
+      "photo": "raw/photos/2026-11-30/IMG-20261130-WA0037.jpg",
+      "seenOn": [
+        "2026-11-30"
+      ],
+      "quiz": "UKP Opći kviz 2026 – Vol. 23",
+      "round": "3. krug – Odjavna špica",
+      "format": "single",
+      "points": 1,
+      "category": "Opće znanje",
+      "tags": [
+        "sociologija",
+        "Durkheim"
+      ],
+      "question": "Koji „nepoželjan čin” prema francuskom sociologu Émileu Durkheimu može biti fatalistički, anomijski, altruistički i egoistički?",
+      "answer": "Samoubojstvo",
+      "acceptedAnswers": [
+        "Samoubojstvo",
+        "Suicid",
+        "Samoubojstva",
+        "Suicide"
+      ],
+      "answerType": "text",
+      "distractors": [
+        "Ubojstvo",
+        "Krađa",
+        "Prostitucija"
+      ],
+      "explanation": "Durkheim je tipove samoubojstva opisao u knjizi „Samoubojstvo” (Le Suicide); fatalističko nastaje kad je osoba pretjerano regulirana.",
+      "difficulty": 2,
+      "verification": {
+        "status": "verified",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Suicide_(Durkheim_book)",
+            "title": "Suicide (Durkheim book) – Wikipedia"
+          }
+        ],
+        "checkedAt": "2026-12-09"
       }
     }
   ]
