@@ -19,12 +19,12 @@ Drama samo kad se otkriva odgovor. Sve ostalo je mirno i brzo. Trajanja i krivul
 | --- | --- |
 | 0 ms | Dodir. Odabrani odgovor prelazi u stanje `locked`, ostali u `disabled` (opacity 0,45). Svi gumbi se onemoguće. |
 | dok server odgovara | Jantarni rub i sjaj (`glow.locked`). Lokot i tekst „Zaključano”. Reflektor ekrana postaje jantaran. Ispod odgovora: „Zaključano. Otkrivamo…” |
-| odgovor servera | Odabrani prelazi u `correct` (kvačica) ili `wrong` (križić) za 200 ms, `easing.standard`. Zvuk i kratka vibracija ako su uključeni. |
-| 1000 ms | Ako je netočno, točan odgovor prelazi u `correct` i zasvijetli (450 ms). |
-| 1000 ms | Ako je točno: skočni bodovi „+120” iznad odabranog odgovora, niz raste. |
-| 1250 ms | Kartica s objašnjenjem i izvorom klizne odozdo (320 ms), pa gumb „Sljedeće pitanje”. |
+| odgovor servera | Odabrani prelazi u `correct` (kvačica) ili `wrong` (križić) za 120 ms, `easing.standard`. Zvuk i kratka vibracija ako su uključeni. |
+| odmah | Ako je netočno, točan odgovor istodobno prelazi u `correct` i zasvijetli. |
+| odmah | Ako je točno: skočni bodovi „+120” iznad odabranog odgovora, niz raste. |
+| odmah | Kartica s objašnjenjem i izvorom klizne odozdo (150 ms), pa gumb „Sljedeće pitanje”. |
 
-Odgovor se zaključava prvim dodirom; nema potvrde ni poništavanja. Rezultat se šalje na server odmah pri dodiru i otkriva čim stigne, bez umjetnog čekanja (vremena gore su okvirna).
+Odgovor se zaključava prvim dodirom; nema potvrde ni poništavanja. Rezultat se šalje na server odmah pri dodiru i otkriva čim stigne, bez umjetnog čekanja.
 
 **Smanjeno kretanje:** jantarni rub bez pulsa, zatim promjena boje i ikone pretapanjem od 150 ms, bez skaliranja. Objašnjenje se pojavi pretapanjem, bez klizanja.
 
@@ -36,7 +36,7 @@ Odgovor se zaključava prvim dodirom; nema potvrde ni poništavanja. Rezultat se
 
 ## 3. Skočni bodovi
 
-„+120” u Unbounded 800, zlatno, sa sjajem teksta. Ulaz 200 ms `easing.pop` (scale 0,6 → 1,15 → 1, translateY 12 → 0 px), lebdi 900 ms dižući se do −24 px, izlaz 200 ms do −36 px uz nestajanje.
+„+120” u Roboto 800, zlatno, sa sjajem teksta. Ulaz 200 ms `easing.pop` (scale 0,6 → 1,15 → 1, translateY 12 → 0 px), lebdi 900 ms dižući se do −24 px, izlaz 200 ms do −36 px uz nestajanje.
 
 **Smanjeno:** pojavi se na mjestu i nestane nakon 1 s.
 

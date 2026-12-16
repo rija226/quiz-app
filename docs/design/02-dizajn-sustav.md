@@ -69,21 +69,20 @@ Oznaka kategorije: tekst i točkica u boji kategorije na ispuni iste boje od 14 
 
 ## Tipografija
 
-- **Naslovni font:** Barlow Condensed (500, 700, 800), za pitanja, bodove, naslove i gumbe.
-- **Font za tekst:** Barlow (400 do 800), za sve ostalo.
-- Oba se učitavaju s `latin-ext` zbog č ć đ š ž (`src/styles/fonts.ts`).
+- **Font:** Roboto (varijabilni, 400 do 800), za naslove i tekst. Naslovi se razlikuju veličinom i debljinom, ne drugim fontom.
+- Učitava se s `latin-ext` zbog č ć đ š ž (`src/styles/fonts.ts`).
 
 | Stil | Font | Veličina / redak | Debljina | Gdje |
 | --- | --- | --- | --- | --- |
-| `displayXl` | Barlow Condensed | 48 / 52 | 800 | Veliki bodovi, „18” pitanja danas |
-| `displayLg` | Barlow Condensed | 32 / 40 | 700 | „Točno!”, naslovi na desktopu |
-| `displayMd` | Barlow Condensed | 24 / 32 | 700 | Tekst pitanja na mobitelu, naslovi ekrana (28 / 36) |
-| `displaySm` | Barlow Condensed | 18 / 24 | 700 | Naslovi sekcija |
-| `bodyLg` | Barlow | 17 / 26 | 500 | Objašnjenja, ponuđeni odgovori (700) |
-| `bodyMd` | Barlow | 15 / 22 | 500 | Osnovni tekst |
-| `bodySm` | Barlow | 13 / 18 | 600 | Pomoćni tekst |
-| `label` | Barlow | 12 / 16 | 800, verzal, +8 % | Nadnaslovi („TJEDNI IZAZOV”) |
-| `number` | Barlow | 15 / 20 | 700, tablične brojke | Vrijeme, bodovi u tekstu |
+| `displayXl` | Roboto | 48 / 52 | 800 | Veliki bodovi, „18” pitanja danas |
+| `displayLg` | Roboto | 32 / 40 | 700 | „Točno!”, naslovi na desktopu |
+| `displayMd` | Roboto | 24 / 32 | 700 | Tekst pitanja na mobitelu, naslovi ekrana (28 / 36) |
+| `displaySm` | Roboto | 18 / 24 | 700 | Naslovi sekcija |
+| `bodyLg` | Roboto | 17 / 26 | 500 | Objašnjenja, ponuđeni odgovori (700) |
+| `bodyMd` | Roboto | 15 / 22 | 500 | Osnovni tekst |
+| `bodySm` | Roboto | 13 / 18 | 600 | Pomoćni tekst |
+| `label` | Roboto | 12 / 16 | 800, verzal, +8 % | Nadnaslovi („TJEDNI IZAZOV”) |
+| `number` | Roboto | 15 / 20 | 700, tablične brojke | Vrijeme, bodovi u tekstu |
 
 Pitanje na desktopu: `clamp(26px, 3vw, 40px)`, visina retka 1,25. Brojevi koji se mijenjaju (vrijeme, bodovi) uvijek s `font-variant-numeric: tabular-nums`. Hrvatski zapis brojeva: razmak za tisućice („1 840”), decimalni zarez, razmak prije znaka postotka („72 %”).
 

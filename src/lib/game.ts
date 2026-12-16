@@ -1,6 +1,6 @@
 // Server-only game logic. Uses the service role; every entry point takes the already authenticated user id.
 import { checkTypedAnswer, normalizeVariants, type CheckableQuestion } from './answer-check';
-import { checkBadges, type EarnedBadge } from './badges';
+import { checkBadges, ownedBadges, type EarnedBadge } from './badges';
 import { lockedForPractice, nextChallengeSlot } from './challenge';
 import { BOX_DAYS, BRZA, clueMultiplier, comboMultiplier, dayStreak, estimateRange, estimateScore, GODINE, MODES, nextProgress, PAROVI, scoreAnswer, TRAGOVI, TRUE_FALSE, weekStart, zagrebDate, type Mode } from './game-rules';
 import { signToken, verifyToken } from './question-token';
@@ -233,7 +233,20 @@ async function checkToken(userId: string, token: string, kartice: boolean) {
   return t;
 }
 
-/** Records the attempt and updates spaced repetition. Throws if this serving was already answered. */
+type Progress = { box: number; correct_streak: number; in_mistakes: boolean; times_seen: number; times_correct: number };
+
+/** The user's progress on a question before this answer. Throws if this serving was already answered. */
+async function loadPrior(userId: string, questionId: string, servedAt: number) {
+  const db = createAdminClient();
+  const [answeredSinceServed, prev] = await Promise.all([
+    db.from('attempts').select('id').eq('user_id', userId).eq('question_id', questionId).gte('created_at', new Date(servedAt).toISOString()).limit(1).then(must),
+    db.from('user_progress').select('box, correct_streak, in_mistakes, times_seen, times_correct').eq('user_id', userId).eq('question_id', questionId).maybeSingle().then(must),
+  ]);
+  if (answeredSinceServed.length) throw new Error('Already answered');
+  return prev as Progress | null;
+}
+
+/** Records the attempt and updates spaced repetition. */
 async function record(
   userId: string,
   q: QuestionData,
@@ -243,63 +256,96 @@ async function record(
   correct: boolean,
   points: number,
   now: Date,
+  prev: Progress | null,
   challengeId: number | null = null,
 ) {
   const db = createAdminClient();
-  const answeredSinceServed = must(
-    await db.from('attempts').select('id').eq('user_id', userId).eq('question_id', q.id).gte('created_at', new Date(servedAt).toISOString()).limit(1),
-  );
-  if (answeredSinceServed.length) throw new Error('Already answered');
-
-  must(
-    await db.from('attempts').insert({
-      user_id: userId,
-      question_id: q.id,
-      mode,
-      given_answer: given.slice(0, 200),
-      is_correct: correct,
-      response_ms: Math.max(0, now.getTime() - servedAt),
-      points,
-      week_start: weekStart(now).toISOString(),
-      challenge_id: challengeId,
-    }),
-  );
-
-  const prev = must(
-    await db.from('user_progress').select('box, correct_streak, in_mistakes, times_seen, times_correct').eq('user_id', userId).eq('question_id', q.id).maybeSingle(),
-  ) as { box: number; correct_streak: number; in_mistakes: boolean; times_seen: number; times_correct: number } | null;
   const { cleared: _cleared, ...next } = nextProgress(prev, prev ? prev.in_mistakes : Boolean(q.teamGotWrong), correct, now);
-  must(
-    await db.from('user_progress').upsert({
-      user_id: userId,
-      question_id: q.id,
-      ...next,
-      times_seen: (prev?.times_seen ?? 0) + 1,
-      times_correct: (prev?.times_correct ?? 0) + Number(correct),
-      last_answered_at: now.toISOString(),
-    }),
-  );
+  await Promise.all([
+    db
+      .from('attempts')
+      .insert({
+        user_id: userId,
+        question_id: q.id,
+        mode,
+        given_answer: given.slice(0, 200),
+        is_correct: correct,
+        response_ms: Math.max(0, now.getTime() - servedAt),
+        points,
+        week_start: weekStart(now).toISOString(),
+        challenge_id: challengeId,
+      })
+      .then(must),
+    db
+      .from('user_progress')
+      .upsert({
+        user_id: userId,
+        question_id: q.id,
+        ...next,
+        times_seen: (prev?.times_seen ?? 0) + 1,
+        times_correct: (prev?.times_correct ?? 0) + Number(correct),
+        last_answered_at: now.toISOString(),
+      })
+      .then(must),
+  ]);
 }
 
 /** Challenge answers always score, once per question, only while the challenge's week is open. */
-async function challengeAnswer(userId: string, challengeId: number, q: QuestionData, now: Date) {
+async function challengeAnswer(userId: string, challengeId: number, questionId: string, now: Date) {
   const db = createAdminClient();
-  const ch = must(await db.from('weekly_challenges').select('week_start, question_ids').eq('id', challengeId).single()) as { week_start: string; question_ids: string[] };
+  const [ch, answered, run] = (await Promise.all([
+    db.from('weekly_challenges').select('week_start, question_ids').eq('id', challengeId).single().then(must),
+    db.from('attempts').select('question_id, is_correct').eq('user_id', userId).eq('challenge_id', challengeId).then(must),
+    db.from('challenge_runs').select('score').eq('user_id', userId).eq('challenge_id', challengeId).single().then(must),
+  ])) as [{ week_start: string; question_ids: string[] }, { question_id: string; is_correct: boolean }[], { score: number }];
   if (Date.parse(ch.week_start) !== weekStart(now).getTime()) throw new Error('Challenge closed');
-  if (!ch.question_ids.includes(q.id)) throw new Error('Not in challenge');
-  const answered = must(await db.from('attempts').select('question_id, is_correct').eq('user_id', userId).eq('challenge_id', challengeId)) as {
-    question_id: string;
-    is_correct: boolean;
-  }[];
-  if (answered.some((a) => a.question_id === q.id)) throw new Error('Already answered');
-  return { total: ch.question_ids.length, answered };
+  if (!ch.question_ids.includes(questionId)) throw new Error('Not in challenge');
+  if (answered.some((a) => a.question_id === questionId)) throw new Error('Already answered');
+  return { total: ch.question_ids.length, answered, score: run.score };
+}
+
+/** Brza runda: this run's earlier answers, newest first. */
+async function runAnswers(userId: string, since: number) {
+  return must(
+    await createAdminClient()
+      .from('attempts')
+      .select('is_correct')
+      .eq('user_id', userId)
+      .eq('mode', 'brza')
+      .gte('created_at', new Date(since).toISOString())
+      .order('created_at', { ascending: false }),
+  ) as { is_correct: boolean }[];
+}
+
+/** Tragovi: how many clues the server revealed for this serving. */
+async function revealedClues(userId: string, questionId: string, servedAt: number) {
+  const row = must(
+    await createAdminClient()
+      .from('clue_reveals')
+      .select('revealed')
+      .eq('user_id', userId)
+      .eq('question_id', questionId)
+      .eq('served_at', new Date(servedAt).toISOString())
+      .maybeSingle(),
+  ) as { revealed: number } | null;
+  if (!row) throw new Error('Unknown serving');
+  return row.revealed;
 }
 
 export async function submitAnswer(userId: string, token: string, given: string): Promise<AnswerResult> {
   const t = await checkToken(userId, token, false);
   const now = new Date();
-  const { q } = await loadQuestion(t.q);
   if (t.m === 'brza' && (t.r === undefined || runOver(t.r, now.getTime()))) throw new Error('Time is up');
+  // Everything the answer needs is read at once: the player is waiting for the reveal.
+  const [{ q }, prev, owned, challenge, earlier, runAttempts, revealed] = await Promise.all([
+    loadQuestion(t.q),
+    loadPrior(userId, t.q, t.t),
+    ownedBadges(userId),
+    t.c !== undefined ? challengeAnswer(userId, t.c, t.q, now) : undefined,
+    t.c === undefined && scoredThisWeek(userId, t.q, now),
+    t.m === 'brza' ? runAnswers(userId, t.r!) : undefined,
+    t.m === 'tragovi' ? revealedClues(userId, t.q, t.t) : undefined,
+  ]);
   // Procjena broja: scored by closeness; "correct" (for repetition) only when very close.
   const estimate =
     t.m === 'procjena' && q.numericValue !== undefined
@@ -320,18 +366,16 @@ export async function submitAnswer(userId: string, token: string, given: string)
   const score = scoreAnswer(q.difficulty, now.getTime() - t.t, t.m);
   const base = Math.round(score.base * score.multiplier);
 
-  if (t.c !== undefined) {
-    const { total, answered } = await challengeAnswer(userId, t.c, q, now);
+  if (challenge) {
+    const { total, answered } = challenge;
     const points = check.correct ? score.points : 0;
-    await record(userId, q, t.m, t.t, given, check.correct, points, now, t.c);
+    await record(userId, q, t.m, t.t, given, check.correct, points, now, prev, t.c);
 
-    const db = createAdminClient();
     const finished = answered.length + 1 >= total;
-    const run = must(await db.from('challenge_runs').select('score').eq('user_id', userId).eq('challenge_id', t.c).single()) as { score: number };
     must(
-      await db
+      await createAdminClient()
         .from('challenge_runs')
-        .update({ score: run.score + points, ...(finished && { finished_at: now.toISOString() }) })
+        .update({ score: challenge.score + points, ...(finished && { finished_at: now.toISOString() }) })
         .eq('user_id', userId)
         .eq('challenge_id', t.c),
     );
@@ -344,46 +388,21 @@ export async function submitAnswer(userId: string, token: string, given: string)
       base: points ? base : 0,
       bonus: points ? points - base : 0,
       repeatThisWeek: false,
-      newBadges: await checkBadges(userId, { perfectChallenge: perfect }),
+      newBadges: await checkBadges(userId, { perfectChallenge: perfect, owned }),
       challengeFinished: finished,
     };
   }
 
-  const earlier = await scoredThisWeek(userId, q.id, now);
   // Brza runda: the combo counts this run's correct answers in a row (from the server's own records), including this one.
   let combo: number | undefined;
-  if (t.m === 'brza') {
-    const runAttempts = must(
-      await createAdminClient()
-        .from('attempts')
-        .select('is_correct')
-        .eq('user_id', userId)
-        .eq('mode', 'brza')
-        .gte('created_at', new Date(t.r!).toISOString())
-        .order('created_at', { ascending: false }),
-    ) as { is_correct: boolean }[];
+  if (runAttempts) {
     const before = runAttempts.findIndex((a) => !a.is_correct);
     combo = comboMultiplier(check.correct ? (before === -1 ? runAttempts.length : before) + 1 : 0);
-  }
-  // Tragovi: the multiplier depends on how many clues the server revealed for this serving.
-  let revealed: number | undefined;
-  if (t.m === 'tragovi') {
-    const row = must(
-      await createAdminClient()
-        .from('clue_reveals')
-        .select('revealed')
-        .eq('user_id', userId)
-        .eq('question_id', q.id)
-        .eq('served_at', new Date(t.t).toISOString())
-        .maybeSingle(),
-    ) as { revealed: number } | null;
-    if (!row) throw new Error('Unknown serving');
-    revealed = row.revealed;
   }
   const factor = estimate ? estimate.closeness : check.correct ? (combo ?? 1) * (revealed ? clueMultiplier(revealed) : 1) : 0;
   const points = !earlier ? Math.round(score.points * factor) : 0;
 
-  await record(userId, q, t.m, t.t, given, check.correct, points, now);
+  await record(userId, q, t.m, t.t, given, check.correct, points, now, prev);
   return {
     ...reveal(q),
     correct: check.correct,
@@ -393,7 +412,7 @@ export async function submitAnswer(userId: string, token: string, given: string)
     // Speed bonus only; in Brza runda `points` also includes the combo.
     bonus: points ? (estimate ? points - Math.round(base * estimate.closeness) : score.points - base) : 0,
     repeatThisWeek: (check.correct || (estimate?.closeness ?? 0) > 0) && earlier,
-    newBadges: await checkBadges(userId),
+    newBadges: await checkBadges(userId, { owned }),
     ...(combo !== undefined && { combo }),
     ...(estimate && {
       estimate: { given: Number.isFinite(estimate.given) ? estimate.given : null, answer: estimate.answer, off: estimate.off, closeness: estimate.closeness },
@@ -456,24 +475,23 @@ export async function submitBoard(userId: string, token: string, pairs: Record<s
   const t = await checkToken(userId, token, false);
   if (t.m !== 'parovi') throw new Error('Invalid token');
   const now = new Date();
-  const results: BoardPair[] = [];
-  for (const id of t.q.split(',')) {
-    const { q } = await loadQuestion(id);
+  const answerPair = async (id: string): Promise<BoardPair> => {
+    const [{ q }, prev, earlier] = await Promise.all([loadQuestion(id), loadPrior(userId, id, t.t), scoredThisWeek(userId, id, now)]);
     const given = String(pairs[id] ?? '');
     const correct = given === q.answer;
     const score = scoreAnswer(q.difficulty, now.getTime() - t.t, 'parovi');
     const base = Math.round(score.base * score.multiplier);
-    const earlier = await scoredThisWeek(userId, q.id, now);
     const points = correct && !earlier ? score.points : 0;
-    await record(userId, q, 'parovi', t.t, given, correct, points, now);
-    results.push({
+    await record(userId, q, 'parovi', t.t, given, correct, points, now, prev);
+    return {
       id,
       question: q.question,
       prompt: q.shortPrompt ?? '',
       given,
       result: { ...reveal(q), correct, typo: false, points, base: points ? base : 0, bonus: points ? points - base : 0, repeatThisWeek: correct && earlier, newBadges: [] },
-    });
-  }
+    };
+  };
+  const results = await Promise.all(t.q.split(',').map(answerPair));
   return { pairs: results, newBadges: await checkBadges(userId) };
 }
 
@@ -506,15 +524,14 @@ export async function submitTimeline(userId: string, token: string, order: strin
   const now = new Date();
   const qs = await Promise.all(order.map(async (id) => (await loadQuestion(id)).q));
   const sorted = [...qs].sort((a, b) => a.numericValue! - b.numericValue!).map((q) => q.id);
-  const items: TimelineItem[] = [];
-  for (const [placed, q] of qs.entries()) {
+  const answerItem = async (q: QuestionData, placed: number): Promise<TimelineItem> => {
+    const [prev, earlier] = await Promise.all([loadPrior(userId, q.id, t.t), scoredThisWeek(userId, q.id, now)]);
     const correct = sorted[placed] === q.id;
     const score = scoreAnswer(q.difficulty, now.getTime() - t.t, 'godine');
     const base = Math.round(score.base * score.multiplier);
-    const earlier = await scoredThisWeek(userId, q.id, now);
     const points = correct && !earlier ? score.points : 0;
-    await record(userId, q, 'godine', t.t, `${placed + 1}. mjesto`, correct, points, now);
-    items.push({
+    await record(userId, q, 'godine', t.t, `${placed + 1}. mjesto`, correct, points, now, prev);
+    return {
       id: q.id,
       question: q.question,
       category: q.category,
@@ -522,8 +539,9 @@ export async function submitTimeline(userId: string, token: string, order: strin
       year: q.numericValue!,
       placed,
       result: { ...reveal(q), correct, typo: false, points, base: points ? base : 0, bonus: points ? points - base : 0, repeatThisWeek: correct && earlier, newBadges: [] },
-    });
-  }
+    };
+  };
+  const items = await Promise.all(qs.map(answerItem));
   return { items, newBadges: await checkBadges(userId) };
 }
 
@@ -532,17 +550,17 @@ const normalize = (s: string) => normalizeVariants(s)[0];
 /** Flashcard flip: reveals the answer and how many days "Znao sam" would push the card. */
 export async function flipCard(userId: string, token: string) {
   const t = await checkToken(userId, token, true);
-  const { q } = await loadQuestion(t.q);
-  const prev = must(
-    await createAdminClient().from('user_progress').select('box').eq('user_id', userId).eq('question_id', q.id).maybeSingle(),
-  ) as { box: number } | null;
+  const [{ q }, prev] = await Promise.all([
+    loadQuestion(t.q),
+    createAdminClient().from('user_progress').select('box').eq('user_id', userId).eq('question_id', t.q).maybeSingle<{ box: number }>().then(must),
+  ]);
   return { ...reveal(q), knewDays: BOX_DAYS[Math.min(5, (prev?.box ?? 1) + 1)] };
 }
 
 export async function gradeCard(userId: string, token: string, knew: boolean) {
   const t = await checkToken(userId, token, true);
-  const { q } = await loadQuestion(t.q);
-  await record(userId, q, 'kartice', t.t, knew ? 'Znao sam' : 'Nisam znao', knew, 0, new Date());
+  const [{ q }, prev] = await Promise.all([loadQuestion(t.q), loadPrior(userId, t.q, t.t)]);
+  await record(userId, q, 'kartice', t.t, knew ? 'Znao sam' : 'Nisam znao', knew, 0, new Date(), prev);
   return checkBadges(userId);
 }
 

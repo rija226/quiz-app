@@ -87,8 +87,8 @@ export const categorySoft = (hex: string, alpha = 0.14) => {
 
 export const fonts = {
   // Varijable postavlja next/font u src/styles/fonts.ts
-  display: "var(--font-display), 'Barlow Condensed', system-ui, sans-serif",
-  body: "var(--font-body), 'Barlow', system-ui, sans-serif",
+  display: "var(--font-roboto), 'Roboto', system-ui, sans-serif",
+  body: "var(--font-roboto), 'Roboto', system-ui, sans-serif",
   mono: "ui-monospace, 'JetBrains Mono', monospace",
 } as const;
 

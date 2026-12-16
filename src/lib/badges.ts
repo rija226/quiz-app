@@ -10,42 +10,55 @@ const info = (code: BadgeCode): EarnedBadge => {
   return { code, title: b.title, text: b.text };
 };
 
-/** Checks every badge the user does not have yet and awards the earned ones. Returns the new ones. */
-export async function checkBadges(userId: string, opts: { perfectChallenge?: boolean } = {}): Promise<EarnedBadge[]> {
+export async function ownedBadges(userId: string) {
+  const { data } = await createAdminClient().from('user_badges').select('badge_code').eq('user_id', userId);
+  return new Set((data ?? []).map((b) => b.badge_code as string));
+}
+
+/**
+ * Checks every badge the user does not have yet and awards the earned ones. Returns the new ones.
+ * Pass `owned` when it is already loaded.
+ */
+export async function checkBadges(userId: string, opts: { perfectChallenge?: boolean; owned?: Set<string> } = {}): Promise<EarnedBadge[]> {
   const db = createAdminClient();
-  const { data: owned } = await db.from('user_badges').select('badge_code').eq('user_id', userId);
-  const have = new Set((owned ?? []).map((b) => b.badge_code));
+  const have = opts.owned ?? (await ownedBadges(userId));
   const need = (c: BadgeCode) => !have.has(c);
   const earned: BadgeCode[] = [];
 
-  if (need('prvi-koraci') || need('stotka')) {
+  const correctAnswers = async () => {
+    if (!need('prvi-koraci') && !need('stotka')) return;
     const { count } = await db.from('attempts').select('id', { count: 'exact', head: true }).eq('user_id', userId).eq('is_correct', true).neq('mode', 'kartice');
     if ((count ?? 0) >= 10 && need('prvi-koraci')) earned.push('prvi-koraci');
     if ((count ?? 0) >= 100 && need('stotka')) earned.push('stotka');
-  }
+  };
 
-  if (need('niz-7')) {
+  const streak = async () => {
+    if (!need('niz-7')) return;
     const since = new Date(Date.now() - 10 * 86_400_000).toISOString();
     const { data } = await db.from('attempts').select('created_at').eq('user_id', userId).gte('created_at', since);
     if (dayStreak(new Set((data ?? []).map((a) => zagrebDate(new Date(a.created_at)))), new Date()) >= 7) earned.push('niz-7');
-  }
+  };
 
-  if (need('specijalist')) {
+  const specialist = async () => {
+    if (!need('specijalist')) return;
     const { data } = await db.from('category_stats').select('correct').eq('user_id', userId).gte('correct', 50).limit(1);
     if (data?.length) earned.push('specijalist');
-  }
+  };
 
-  if (need('lovac-na-greske')) {
+  const mistakeHunter = async () => {
+    if (!need('lovac-na-greske')) return;
     // A question counts as cleared when it was answered wrong at least once and has left Moje greške.
     const { data } = await db.from('user_progress').select('times_seen, times_correct').eq('user_id', userId).eq('in_mistakes', false);
     if ((data ?? []).filter((p) => p.times_seen > p.times_correct).length >= 25) earned.push('lovac-na-greske');
-  }
+  };
 
-  if (need('brzi-prsti')) {
+  const fastFingers = async () => {
+    if (!need('brzi-prsti')) return;
     const { data } = await db.from('attempts').select('is_correct, response_ms').eq('user_id', userId).neq('mode', 'kartice').order('created_at', { ascending: false }).limit(10);
     if (data?.length === 10 && data.every((a) => a.is_correct && a.response_ms < 5000)) earned.push('brzi-prsti');
-  }
+  };
 
+  await Promise.all([correctAnswers(), streak(), specialist(), mistakeHunter(), fastFingers()]);
   if (opts.perfectChallenge && need('savrsen-izazov')) earned.push('savrsen-izazov');
 
   if (earned.length) {

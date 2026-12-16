@@ -242,9 +242,9 @@ const Option = styled.button<{ $state: OptionState }>`
   ${textStyle('bodyLg')};
   font-weight: 700;
   transition:
-    background ${({ theme }) => theme.motion.duration.base}ms,
-    box-shadow ${({ theme }) => theme.motion.duration.base}ms,
-    opacity ${({ theme }) => theme.motion.duration.base}ms;
+    background ${({ theme }) => theme.motion.duration.fast}ms,
+    box-shadow ${({ theme }) => theme.motion.duration.fast}ms,
+    opacity ${({ theme }) => theme.motion.duration.fast}ms;
   &:hover:not(:disabled) {
     background: ${({ theme }) => theme.colors.surface.hover};
   }
@@ -317,7 +317,7 @@ const Explain = styled(motion.section)<{ $correct: boolean }>`
 /** `label` replaces the "✓ Točno!" / "✕ Netočno" heading (Procjena broja grades by closeness). */
 export function ExplanationCard({ correct, info, result, showAnswer, label }: { correct: boolean; info: Reveal; result?: AnswerResult; showAnswer: boolean; label?: string }) {
   return (
-    <Explain $correct={correct} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.32 }} aria-live="polite">
+    <Explain $correct={correct} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.15 }} aria-live="polite">
       <header>
         <span>{label ?? (correct ? '✓ Točno!' : '✕ Netočno')}</span>
         {result && <small>{result.correct ? pointsLine(result) : 'Ide u Moje greške'}</small>}
